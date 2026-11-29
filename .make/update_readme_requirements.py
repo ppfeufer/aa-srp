@@ -21,43 +21,104 @@ END_MARKER = "<!-- requirements:generated:end -->"
 # Mapping of known package names to their display names
 DEPENDENCY_NAMES = {
     "allianceauth": "Alliance Auth",
+    "allianceauth-discordbot": "AA-Discordbot",
+    "celery": "Celery",
     "django-ckeditor-5": "Django CKEditor 5",
     "django-esi": "Django ESI",
     "django-eveonline-sde": "Django EVEOnline SDE",
+    "unidecode": "Unidecode",
 }
 
 
-def dependency_name(requirement: str) -> tuple[str, str, str]:
+def parse_requirement(
+    requirement: str,
+    comment: str = "",
+) -> dict[str, str]:
     """
-    Extracts the package name and version constraint from a requirement string.
-    It also maps known package names to their display names using the DEPENDENCY_NAMES dictionary.
+    Extracts the package name, version constraint, and display name from a requirement string.
+    It also includes any associated comment for the requirement.
 
-    :param requirement:
-    :return:
+    :param requirement: The requirement string (e.g., "package>=1.0").
+    :param comment: An optional comment associated with the requirement.
+    :return: A dictionary containing the name, constraint, package_name, and comment.
     """
 
     match = re.match(r"^([A-Za-z0-9_.-]+)(.*)$", requirement.strip())
 
     if not match:
-        return requirement, "", requirement
+        return {
+            "name": requirement,
+            "constraint": "",
+            "package_name": requirement,
+            "comment": comment,
+        }
 
     package_name = match.group(1)
     constraint = match.group(2).strip()
     display_name = DEPENDENCY_NAMES.get(package_name.lower(), package_name)
 
-    return display_name, constraint, package_name
+    return {
+        "name": display_name,
+        "constraint": constraint,
+        "package_name": package_name,
+        "comment": comment,
+    }
+
+
+def dependency_comments() -> dict[str, str]:
+    """
+    Extracts comments associated with dependencies from the pyproject.toml file.
+
+    :return: A dictionary mapping dependency names to their associated comments.
+    """
+
+    comments = {}
+
+    for line in PYPROJECT_FILE.read_text(encoding="utf-8").splitlines():
+        match = re.match(r'\s*["\']([^"\']+)["\']\s*,?\s*(?:#\s*(.*))?\s*$', line)
+
+        if match and match.group(2):
+            comments[match.group(1).strip()] = match.group(2).strip()
+
+    return comments
+
+
+def link_urls(text: str) -> str:
+    """
+    Converts URLs in the given text to markdown link format.
+
+    :param text: The text containing URLs.
+    :return: The text with URLs converted to markdown link format.
+    """
+
+    markdown_link_pattern = r"\[[^\]\n]+\]\([^) \n]+\)"
+    url_pattern = r"https?://[^\s|]+"
+    parts = re.split(f"({markdown_link_pattern})", text)
+
+    for index, part in enumerate(parts):
+        if re.fullmatch(markdown_link_pattern, part):
+            continue
+
+        parts[index] = re.sub(
+            url_pattern,
+            lambda match: f"[{match.group(0)}]({match.group(0)})",
+            part,
+        )
+
+    return "".join(parts)
 
 
 def generated_block(project: dict) -> str:
     """
     Generates a markdown block for the requirements section based on the project metadata.
 
-    :param project:
-    :return:
+    :param project: The project metadata.
+    :return: A markdown block for the requirements section.
     """
 
     python_requirement = project.get("requires-python")
     dependencies = project.get("dependencies", [])
+    comments = dependency_comments()
 
     # Sort dependencies to ensure that Alliance Auth dependencies are listed first
     allianceauth_dependencies = [
@@ -73,7 +134,13 @@ def generated_block(project: dict) -> str:
         )
     ]
     dependencies = allianceauth_dependencies + other_dependencies
+    parsed_dependencies = []
 
+    for requirement in dependencies:
+        comment = comments.get(requirement.strip(), "")
+        parsed_dependencies.append(parse_requirement(requirement, comment))
+
+    has_comments = any(dependency["comment"] for dependency in parsed_dependencies)
     lines = [START_MARKER, "", '## Requirements<a name="requirements"></a>', ""]
     lines.extend(
         [
@@ -83,22 +150,32 @@ def generated_block(project: dict) -> str:
             ">",
             "> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.",
             "",
-            "| Requirement | Version constraint |",
-            "| --- | --- |",
+            (
+                "| Requirement | Version constraint | Comment |"
+                if has_comments
+                else "| Requirement | Version constraint |"
+            ),
+            ("| --- | --- | --- |" if has_comments else "| --- | --- |"),
         ]
     )
 
     if python_requirement:
         lines.append(f"| Python | `{python_requirement}` |")
 
-    for requirement in dependencies:
-        name, constraint, package_name = dependency_name(requirement)
-        linked_name = f"[{name}](https://pypi.org/project/{package_name}/)"
+    for dependency in parsed_dependencies:
+        linked_name = (
+            f"[{dependency['name']}]"
+            f"(https://pypi.org/project/{dependency['package_name']}/)"
+        )
 
-        if constraint:
-            lines.append(f"| {linked_name} | `{constraint}` |")
+        constraint_text = (
+            f"`{dependency['constraint']}`" if dependency["constraint"] else "—"
+        )
+        if has_comments:
+            comment_text = link_urls(dependency["comment"])
+            lines.append(f"| {linked_name} | {constraint_text} | {comment_text} |")
         else:
-            lines.append(f"| {linked_name} | — |")
+            lines.append(f"| {linked_name} | {constraint_text} |")
 
     lines.extend(["", END_MARKER])
 
@@ -109,9 +186,9 @@ def update_readme(readme: str, block: str) -> str:
     """
     Updates the README.md content by replacing or inserting the requirements section.
 
-    :param readme:
-    :param block:
-    :return:
+    :param readme: The current README.md content.
+    :param block: The generated requirements block to insert.
+    :return: The updated README.md content.
     """
 
     start = readme.find(START_MARKER)
@@ -142,7 +219,7 @@ def main() -> None:
     """
     Main function to update the README.md file with the requirements section based on pyproject.toml.
 
-    :return:
+    :return: None
     """
 
     with PYPROJECT_FILE.open("rb") as pyproject:
