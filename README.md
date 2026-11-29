@@ -55,6 +55,8 @@ ______________________________________________________________________
 - [Permissions](#permissions)
   - [In-Game UI Actions](#in-game-ui-actions)
 - [Changelog](#changelog)
+  - [5.13.0 - 2026-11-29](#5130---2026-11-29)
+    - [Added](#added)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -397,9 +399,24 @@ To use it:
 The button is only shown once a character is selected. The character has to be logged
 in to EVE for the window to open.
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-See [CHANGELOG.md]
+### [5.13.0](https://github.com/ppfeufer/aa-srp/compare/v5.12.0...v5.13.0) - 2026-11-29<a name="5130---2026-11-29"></a>
+
+#### Added<a name="added"></a>
+
+- Internal debrief link (optional) to SRP links, which can be used to link to a debrief
+  discussion for the fleet, so that the SRP team can get more information (e.g.,
+  potential fitting changes) that might be relevant for their decision on whether to
+  approve or deny the SRP request
+- Access to SRP link edit for FCs; FCs can now edit their own SRP links, but not those
+  of other FCs, to update the links to the AAR/BR and internal debrief
+
+See the [full changelog](https://github.com/ppfeufer/aa-srp/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 
@@ -437,7 +454,6 @@ Please make sure to read the [Contribution Guidelines].\
 [badge: translation status]: https://weblate.ppfeufer.de/widget/alliance-auth-apps/aa-srp/svg-badge.svg "Translation Status"
 [badge: version]: https://img.shields.io/pypi/v/aa-srp?label=release "Version"
 [black code formatter documentation]: http://black.readthedocs.io/en/latest/
-[changelog.md]: https://github.com/ppfeufer/aa-srp/blob/master/CHANGELOG.md "CHANGELOG.md"
 [code of conduct]: https://github.com/ppfeufer/aa-srp/blob/master/CODE_OF_CONDUCT.md
 [contribution guidelines]: https://github.com/ppfeufer/aa-srp/blob/master/CONTRIBUTING.md "Contribution Guidelines"
 [discord notify]: https://gitlab.com/ErikKalkoken/aa-discordnotify "Discord Notify"
