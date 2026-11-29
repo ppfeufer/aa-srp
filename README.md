@@ -30,6 +30,7 @@ ______________________________________________________________________
     - [Your SRP Requests](#your-srp-requests)
     - [SRP Requests Overview](#srp-requests-overview)
     - [SRP Request Details](#srp-request-details)
+- [Requirements](#requirements)
 - [Installation](#installation)
   - [Prerequisites](#prerequisites)
   - [Bare Metal Installation](#bare-metal-installation)
@@ -103,6 +104,24 @@ ______________________________________________________________________
 #### SRP Request Details<a name="srp-request-details"></a>
 
 ![Image: SRP Request Details]
+
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                                            | Version constraint |
+| ---------------------------------------------------------------------- | ------------------ |
+| Python                                                                 | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/)                | `>=5.5,<6`         |
+| [Django EVEOnline SDE](https://pypi.org/project/django-eveonline-sde/) | `>=2`              |
+
+<!-- requirements:generated:end -->
 
 ## Installation<a name="installation"></a>
 
