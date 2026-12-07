@@ -48,14 +48,20 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.14.0] - 2026-12-07
+
+### Removed
+
+- Support for Python 3.11
+
 ## [5.13.0] - 2026-11-29
 
 ### Added
 
-- Internal debrief link (optional) to SRP links, which can be used to link to a debrief
-  discussion for the fleet, so that the SRP team can get more information (e.g.,
-  potential fitting changes) that might be relevant for their decision on whether to
-  approve or deny the SRP request
+- Internal debrief link (optional) to SRP links, which can be used to link to a
+  debrief discussion for the fleet, so that the SRP team can get more information
+  (e.g., potential fitting changes) that might be relevant for their decision on
+  whether to approve or deny the SRP request
 - Access to SRP link edit for FCs; FCs can now edit their own SRP links, but not those
   of other FCs, to update the links to the AAR/BR and internal debrief
 
@@ -2078,6 +2084,7 @@ python manage.py aasrp_update_db_relations
 [5.11.1]: https://github.com/ppfeufer/aa-srp/compare/v5.11.0...v5.11.1 "v5.11.1"
 [5.12.0]: https://github.com/ppfeufer/aa-srp/compare/v5.11.1...v5.12.0 "v5.12.0"
 [5.13.0]: https://github.com/ppfeufer/aa-srp/compare/v5.12.0...v5.13.0 "v5.13.0"
+[5.14.0]: https://github.com/ppfeufer/aa-srp/compare/v5.13.0...v5.14.0 "v5.14.0"
 [5.2.0]: https://github.com/ppfeufer/aa-srp/compare/v5.1.0...v5.2.0 "v5.2.0"
 [5.2.1]: https://github.com/ppfeufer/aa-srp/compare/v5.2.0...v5.2.1 "v5.2.1"
 [5.3.0]: https://github.com/ppfeufer/aa-srp/compare/v5.2.1...v5.3.0 "v5.3.0"
@@ -2093,7 +2100,7 @@ python manage.py aasrp_update_db_relations
 [aa fleet pings]: https://github.com/ppfeufer/aa-fleetpings "AA Fleet Pings"
 [aa-discordbot]: https://github.com/pvyParts/allianceauth-discordbot "AA-Discordbot"
 [evetools killboard]: https://kb.evetools.org/ "EveTools Killboard"
-[in development]: https://github.com/ppfeufer/aa-srp/compare/v5.13.0...HEAD "In Development"
+[in development]: https://github.com/ppfeufer/aa-srp/compare/v5.14.0...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"
 [tooltip: change srp payout amount]: https://raw.githubusercontent.com/ppfeufer/aa-srp/master/docs/images/changelog/tooltip-change-srp-payout-amount.jpg "Tooltip: Change SRP Payout Amount"
