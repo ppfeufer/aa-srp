@@ -16,11 +16,13 @@ from faker import Faker
 from django.contrib.contenttypes.models import ContentType
 from django.utils import timezone
 
+# Django ESI
+from esi.models import Scope, Token
+
 # Alliance Auth
 from allianceauth.authentication.models import CharacterOwnership, User
 from allianceauth.eveonline.models import EveCharacter
 from allianceauth.tests.auth_utils import AuthUtils
-from esi.models import Scope, Token
 
 # AA SRP
 from aasrp.models import FleetType, Setting

@@ -10,8 +10,7 @@ from aiopenapi3 import ContentTypeError
 from aiopenapi3.errors import RequestError
 from httpx2 import Response
 
-# Alliance Auth
-from allianceauth.services.hooks import get_extension_logger
+# Django ESI
 from esi.exceptions import (
     ESIBucketLimitException,
     ESIErrorLimitException,
@@ -20,6 +19,9 @@ from esi.exceptions import (
     HTTPServerError,
 )
 from esi.openapi_clients import ESIClientProvider, EsiOperation
+
+# Alliance Auth
+from allianceauth.services.hooks import get_extension_logger
 
 # AA SRP
 from aasrp import (

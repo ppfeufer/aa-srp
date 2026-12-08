@@ -11,7 +11,7 @@ import httpx2
 # Django
 from django.conf import settings
 
-# Alliance Auth
+# Django ESI
 from esi import __url__ as esi_url
 from esi import __version__ as esi_version
 from esi.openapi_clients import ESIClientProvider

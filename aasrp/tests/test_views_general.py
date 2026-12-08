@@ -20,11 +20,13 @@ from django.test import Client
 from django.urls import reverse
 from django.utils import timezone
 
+# Django ESI
+from esi.exceptions import HTTPClientError
+
 # Alliance Auth
 from allianceauth.authentication.models import Permission, User
 from allianceauth.eveonline.models import EveCharacter
 from allianceauth.tests.auth_utils import AuthUtils
-from esi.exceptions import HTTPClientError
 
 # AA SRP
 from aasrp.models import Setting, SrpLink, SrpRequest, UserSetting

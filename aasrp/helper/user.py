@@ -7,10 +7,12 @@ This module provides utility functions for working with user-related data in the
 # Django
 from django.db.models import QuerySet
 
+# Django ESI
+from esi.models import Token
+
 # Alliance Auth
 from allianceauth.authentication.models import User
 from allianceauth.eveonline.models import EveCharacter
-from esi.models import Token
 
 # AA SRP
 from aasrp.constants import ESI_SCOPE_UI_OPEN_WINDOW
