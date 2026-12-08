@@ -9,7 +9,7 @@ from unittest.mock import MagicMock
 # Third Party
 from aiopenapi3 import ContentTypeError, RequestError
 
-# Alliance Auth
+# Django ESI
 from esi.exceptions import (
     ESIBucketLimitException,
     ESIErrorLimitException,

@@ -23,12 +23,14 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+# Django ESI
+from esi.decorators import token_required
+from esi.models import Token
+
 # Alliance Auth
 from allianceauth.authentication.decorators import permissions_required
 from allianceauth.eveonline.models import EveCharacter
 from allianceauth.services.hooks import get_extension_logger
-from esi.decorators import token_required
-from esi.models import Token
 
 # AA SRP
 from aasrp.app_settings import fittings_installed
