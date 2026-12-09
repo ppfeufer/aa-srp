@@ -39,7 +39,11 @@ class TestOwnSrpRequestsView(BaseTestCase):
             permissions=["aasrp.basic_access", "aasrp.manage_srp"],
         )
         self.view = view_own_requests.OwnSrpRequestsView()
-        self.request = MagicMock(user=self.user)
+        self.request = MagicMock(
+            user=self.user,
+            GET=QueryDict(),
+            POST=QueryDict(),
+        )
         self.srp_link = SrpLink.objects.create(
             srp_code="TEST001", creator=self.user, fleet_time=timezone.now()
         )
@@ -61,7 +65,7 @@ class TestOwnSrpRequestsView(BaseTestCase):
             request_status=SrpRequest.Status.PENDING,
             srp_link=self.srp_link,
         )
-        self.request.GET = QueryDict(
+        self.request.POST = QueryDict(
             f"dropdown_filter[request_status]={SrpRequest.Status.APPROVED}"
         )
         queryset = self.view.get_model_qs(self.request)
@@ -88,7 +92,7 @@ class TestOwnSrpRequestsView(BaseTestCase):
             creator=self.user, character=character, srp_link=self.srp_link
         )
         SrpRequest.objects.create(creator=self.user, srp_link=self.srp_link)
-        self.request.GET = QueryDict(
+        self.request.POST = QueryDict(
             f"dropdown_filter[character]={character.character_id}"
         )
         queryset = self.view.get_model_qs(self.request)
@@ -108,7 +112,7 @@ class TestOwnSrpRequestsView(BaseTestCase):
         SrpRequest.objects.create(creator=self.user, ship=ship, srp_link=self.srp_link)
         SrpRequest.objects.create(creator=self.user, srp_link=self.srp_link)
 
-        self.request.GET = QueryDict(f"dropdown_filter[ship]={ship.pk}")
+        self.request.POST = QueryDict(f"dropdown_filter[ship]={ship.pk}")
 
         queryset = self.view.get_model_qs(self.request)
 
@@ -125,7 +129,7 @@ class TestOwnSrpRequestsView(BaseTestCase):
         SrpRequest.objects.create(creator=self.user, srp_link=self.srp_link)
         SrpRequest.objects.create(creator=self.user, srp_link=self.srp_link)
 
-        self.request.GET = QueryDict()
+        self.request.POST = QueryDict()
 
         queryset = self.view.get_model_qs(self.request)
 
@@ -143,7 +147,7 @@ class TestOwnSrpRequestsView(BaseTestCase):
             request_status=SrpRequest.Status.APPROVED,
             srp_link=self.srp_link,
         )
-        self.request.GET = QueryDict(
+        self.request.POST = QueryDict(
             f"dropdown_filter[request_status]={SrpRequest.Status.PENDING}"
         )
 

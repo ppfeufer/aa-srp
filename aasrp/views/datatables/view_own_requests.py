@@ -89,11 +89,11 @@ class OwnSrpRequestsView(PermissionRequiredMixin, DataTablesView):
         )
 
         # Custom filters
-        get_params = request.GET.dict()
+        post_params = request.POST.dict()
 
-        filter_request_status = get_params.get("dropdown_filter[request_status]", None)
-        filter_character = get_params.get("dropdown_filter[character]", None)
-        filter_ship = get_params.get("dropdown_filter[ship]", None)
+        filter_request_status = post_params.get("dropdown_filter[request_status]", None)
+        filter_character = post_params.get("dropdown_filter[character]", None)
+        filter_ship = post_params.get("dropdown_filter[ship]", None)
 
         if filter_request_status:
             qs = qs.filter(request_status=filter_request_status)
