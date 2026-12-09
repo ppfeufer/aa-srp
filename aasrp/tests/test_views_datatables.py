@@ -41,7 +41,7 @@ class TestOwnSrpRequestsView(BaseTestCase):
         self.view = view_own_requests.OwnSrpRequestsView()
         self.request = MagicMock(
             user=self.user,
-            GET=QueryDict(),
+            # GET=QueryDict(),
             POST=QueryDict(),
         )
         self.srp_link = SrpLink.objects.create(
@@ -346,7 +346,7 @@ class TestDashboardSrpLinksView(BaseTestCase):
             srp_link=link_with_approved_only,
             request_status=SrpRequest.Status.APPROVED,
         )
-        self.request.GET = QueryDict("filter[has_requests]=true")
+        self.request.POST = QueryDict("filter[has_requests]=true")
 
         queryset = self.view.get_model_qs(self.request)
 
