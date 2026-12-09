@@ -477,14 +477,23 @@ class SrpRequest(models.Model):
             )
         )
 
-    def save(self, *args, **kwargs) -> None:
+    def save(
+        self,
+        *args,
+        force_insert=False,
+        force_update=False,
+        using=None,
+        update_fields=None,
+    ) -> None:
         """
         Override the save method to add custom behavior when saving an SRP request.
 
-        :param args: Positional arguments for the save method.
-        :type args: tuple
-        :param kwargs: Keyword arguments for the save method.
-        :type kwargs: dict
+        :param args:
+        :param force_insert:
+        :param force_update:
+        :param using:
+        :param update_fields:
+        :return:
         """
 
         if self.request_code == "":
@@ -492,7 +501,7 @@ class SrpRequest(models.Model):
             self.request_code = get_random_string(length=16)
 
         # Get the bonus group for the requestor's main character (When more than one bonus group is eligible, the highest bonus percentage will be used)
-        if self.creator is not None and self.bonus_srp == 0.0:
+        if self._state.adding and self.creator is not None and self.bonus_srp == 0.0:
             bonus_groups = BonusGroup.objects.filter(
                 group__in=self.creator.groups.all()
             ).order_by("-bonus_percentage")
@@ -503,7 +512,13 @@ class SrpRequest(models.Model):
                 self.bonus_srp = applicable_bonus_group.bonus_percentage
 
         # Call the original save method to ensure the SRP request is saved to the database
-        super().save(*args, **kwargs)
+        super().save(
+            *args,
+            force_insert=force_insert,
+            force_update=force_update,
+            using=using,
+            update_fields=update_fields,
+        )
 
     @staticmethod
     def pending_requests_count_for_user(user: User) -> int | None:
