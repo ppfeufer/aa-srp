@@ -48,9 +48,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.14.1] - 2026-12-09
+
 ### Changed
 
-- Switched server-side DataTables to POST
+- Switched server-side DataTables to POST to prevent URLs from potentially getting
+  too long for GET requests, which could lead to HTTP 414 errors when filtering
 
 ## [5.14.0] - 2026-12-07
 
@@ -2089,6 +2092,7 @@ python manage.py aasrp_update_db_relations
 [5.12.0]: https://github.com/ppfeufer/aa-srp/compare/v5.11.1...v5.12.0 "v5.12.0"
 [5.13.0]: https://github.com/ppfeufer/aa-srp/compare/v5.12.0...v5.13.0 "v5.13.0"
 [5.14.0]: https://github.com/ppfeufer/aa-srp/compare/v5.13.0...v5.14.0 "v5.14.0"
+[5.14.1]: https://github.com/ppfeufer/aa-srp/compare/v5.14.0...v5.14.1 "v5.14.1"
 [5.2.0]: https://github.com/ppfeufer/aa-srp/compare/v5.1.0...v5.2.0 "v5.2.0"
 [5.2.1]: https://github.com/ppfeufer/aa-srp/compare/v5.2.0...v5.2.1 "v5.2.1"
 [5.3.0]: https://github.com/ppfeufer/aa-srp/compare/v5.2.1...v5.3.0 "v5.3.0"
@@ -2104,7 +2108,7 @@ python manage.py aasrp_update_db_relations
 [aa fleet pings]: https://github.com/ppfeufer/aa-fleetpings "AA Fleet Pings"
 [aa-discordbot]: https://github.com/pvyParts/allianceauth-discordbot "AA-Discordbot"
 [evetools killboard]: https://kb.evetools.org/ "EveTools Killboard"
-[in development]: https://github.com/ppfeufer/aa-srp/compare/v5.14.0...HEAD "In Development"
+[in development]: https://github.com/ppfeufer/aa-srp/compare/v5.14.1...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"
 [tooltip: change srp payout amount]: https://raw.githubusercontent.com/ppfeufer/aa-srp/master/docs/images/changelog/tooltip-change-srp-payout-amount.jpg "Tooltip: Change SRP Payout Amount"
