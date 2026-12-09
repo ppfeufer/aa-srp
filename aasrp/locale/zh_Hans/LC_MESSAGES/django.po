@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA SRP\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/\n"
-"POT-Creation-Date: 2026-11-29 08:22+0100\n"
+"POT-Creation-Date: 2026-12-08 11:16+0100\n"
 "PO-Revision-Date: 2026-07-07 08:54+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/zh_Hans/>\n"
@@ -222,7 +222,7 @@ msgstr "无效链接。请使用{zkillboard_base_url}、{evetools_base_url}或{e
 msgid "Invalid link. Please post a link to a killmail."
 msgstr "无效链接。请发送你的击杀报告在此。"
 
-#: aasrp/form.py:344 aasrp/views/general.py:660
+#: aasrp/form.py:344 aasrp/views/general.py:662
 msgid "There is already an SRP request for this killmail. Please check if you got the right one."
 msgstr "该击毁报告已被补损。请检查你是否发送了正确的击毁报告。"
 
@@ -1328,95 +1328,95 @@ msgstr "舰船补损请求状态"
 msgid "SRP link changed successfully"
 msgstr "AAR 链接已更改"
 
-#: aasrp/views/general.py:81
+#: aasrp/views/general.py:83
 msgid "You do not have the needed permissions to view all SRP links"
 msgstr "您没有查看所有舰船补损链接所需的权限"
 
-#: aasrp/views/general.py:168
+#: aasrp/views/general.py:170
 msgid "Settings saved."
 msgstr "设置已保存。"
 
-#: aasrp/views/general.py:217
+#: aasrp/views/general.py:219
 #, python-brace-format
 msgid "{character} is not one of your registered characters. Please add it to Auth first."
 msgstr ""
 
-#: aasrp/views/general.py:232
+#: aasrp/views/general.py:234
 #, python-brace-format
 msgid "{character} will now be used for in-game UI actions."
 msgstr ""
 
-#: aasrp/views/general.py:288
+#: aasrp/views/general.py:290
 #, python-brace-format
 msgid "SRP link \"{srp_code}\" created"
 msgstr "舰船补损代码 「{srp_code}」 已被创建"
 
-#: aasrp/views/general.py:344
+#: aasrp/views/general.py:346
 #, python-brace-format
 msgid "Unable to locate SRP link using SRP code {srp_code}"
 msgstr "无法使用这个代码定位到对应的补损链接 {srp_code}"
 
-#: aasrp/views/general.py:359
+#: aasrp/views/general.py:361
 #, fuzzy
 #| msgid "You do not have the needed permissions to view all SRP links"
 msgid "You do not have permission to edit this SRP link."
 msgstr "您没有查看所有舰船补损链接所需的权限"
 
-#: aasrp/views/general.py:373
+#: aasrp/views/general.py:375
 msgid "AAR/BR and/or debrief link updated"
 msgstr ""
 
-#: aasrp/views/general.py:501
+#: aasrp/views/general.py:503
 #, python-brace-format
 msgid "Submitted SRP request for your {ship_name}."
 msgstr "为你的{ship_name}提交舰船补损请求 。"
 
-#: aasrp/views/general.py:547
+#: aasrp/views/general.py:549
 #, python-brace-format
 msgid "Unable to locate SRP Fleet using SRP code {srp_code}"
 msgstr "无法使用这个代码 {srp_code} 去定位到对应可补损舰队"
 
-#: aasrp/views/general.py:559
+#: aasrp/views/general.py:561
 msgid "This SRP link is no longer available for SRP requests."
 msgstr "此舰船补损链接不再适用于舰船补损请求。"
 
-#: aasrp/views/general.py:588
+#: aasrp/views/general.py:590
 #, python-brace-format
 msgid "Something went wrong, your killmail ({submitted_killmail_link}) could not be parsed: {error}"
 msgstr "很抱歉，你的击杀报告链接 ({submitted_killmail_link}) 暂时无法被解析: {error}"
 
-#: aasrp/views/general.py:595
+#: aasrp/views/general.py:597
 #, python-brace-format
 msgid "Your killmail link ({submitted_killmail_link}) is invalid or the zKillboard API is not answering at the moment. Please make sure you are using either {zkillboard_base_url}, {evekb_base_url}, {evekill_base_url} or the external link link from your in-game kill report."
 msgstr ""
 
-#: aasrp/views/general.py:673
+#: aasrp/views/general.py:675
 #, python-brace-format
 msgid "Character {victim_id} does not belong to your Auth account. Please add this character as an alt to your main and try again."
 msgstr "角色 {victim_id} 不属于你的Auth账户。请将此角色添加到主角色中，然后再试一次。"
 
-#: aasrp/views/general.py:722
+#: aasrp/views/general.py:724
 msgid "SRP link marked as completed"
 msgstr "舰船补损链接已被标记成完成状态"
 
-#: aasrp/views/general.py:731 aasrp/views/general.py:769
-#: aasrp/views/general.py:832 aasrp/views/general.py:880
-#: aasrp/views/general.py:927
+#: aasrp/views/general.py:733 aasrp/views/general.py:771
+#: aasrp/views/general.py:834 aasrp/views/general.py:882
+#: aasrp/views/general.py:929
 #, python-brace-format
 msgid "Unable to locate SRP link with ID {srp_code}"
 msgstr "无法使用此ID {srp_code} 找到对应的舰船补损链接"
 
-#: aasrp/views/general.py:822
+#: aasrp/views/general.py:824
 #, python-brace-format
 msgid "SRP link {srp_code} (re-)activated."
 msgstr "舰船补损链接 {srp_code} 被重新激活了。"
 
-#: aasrp/views/general.py:870
+#: aasrp/views/general.py:872
 #, python-brace-format
 msgid "SRP link {srp_code} disabled."
 msgstr "舰船补损链接 {srp_code} 被关闭了。"
 
-#: aasrp/views/general.py:917
+#: aasrp/views/general.py:919
 #, python-brace-format
 msgid "SRP link {srp_code} deleted."
 msgstr "舰船补损链接 {srp_code} 被删除了。"

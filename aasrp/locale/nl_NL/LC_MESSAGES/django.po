@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA SRP\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/\n"
-"POT-Creation-Date: 2026-11-29 08:22+0100\n"
+"POT-Creation-Date: 2026-12-08 11:16+0100\n"
 "PO-Revision-Date: 2026-09-05 10:58+0000\n"
 "Last-Translator: Peter Pfeufer <info@ppfeufer.de>\n"
 "Language-Team: Dutch <https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/nl/>\n"
@@ -212,7 +212,7 @@ msgstr ""
 msgid "Invalid link. Please post a link to a killmail."
 msgstr ""
 
-#: aasrp/form.py:344 aasrp/views/general.py:660
+#: aasrp/form.py:344 aasrp/views/general.py:662
 msgid "There is already an SRP request for this killmail. Please check if you got the right one."
 msgstr ""
 
@@ -1257,93 +1257,93 @@ msgstr ""
 msgid "SRP link changed successfully"
 msgstr ""
 
-#: aasrp/views/general.py:81
+#: aasrp/views/general.py:83
 msgid "You do not have the needed permissions to view all SRP links"
 msgstr ""
 
-#: aasrp/views/general.py:168
+#: aasrp/views/general.py:170
 msgid "Settings saved."
 msgstr ""
 
-#: aasrp/views/general.py:217
+#: aasrp/views/general.py:219
 #, python-brace-format
 msgid "{character} is not one of your registered characters. Please add it to Auth first."
 msgstr ""
 
-#: aasrp/views/general.py:232
+#: aasrp/views/general.py:234
 #, python-brace-format
 msgid "{character} will now be used for in-game UI actions."
 msgstr ""
 
-#: aasrp/views/general.py:288
+#: aasrp/views/general.py:290
 #, python-brace-format
 msgid "SRP link \"{srp_code}\" created"
 msgstr ""
 
-#: aasrp/views/general.py:344
+#: aasrp/views/general.py:346
 #, python-brace-format
 msgid "Unable to locate SRP link using SRP code {srp_code}"
 msgstr ""
 
-#: aasrp/views/general.py:359
+#: aasrp/views/general.py:361
 msgid "You do not have permission to edit this SRP link."
 msgstr ""
 
-#: aasrp/views/general.py:373
+#: aasrp/views/general.py:375
 msgid "AAR/BR and/or debrief link updated"
 msgstr ""
 
-#: aasrp/views/general.py:501
+#: aasrp/views/general.py:503
 #, python-brace-format
 msgid "Submitted SRP request for your {ship_name}."
 msgstr ""
 
-#: aasrp/views/general.py:547
+#: aasrp/views/general.py:549
 #, python-brace-format
 msgid "Unable to locate SRP Fleet using SRP code {srp_code}"
 msgstr ""
 
-#: aasrp/views/general.py:559
+#: aasrp/views/general.py:561
 msgid "This SRP link is no longer available for SRP requests."
 msgstr ""
 
-#: aasrp/views/general.py:588
+#: aasrp/views/general.py:590
 #, python-brace-format
 msgid "Something went wrong, your killmail ({submitted_killmail_link}) could not be parsed: {error}"
 msgstr ""
 
-#: aasrp/views/general.py:595
+#: aasrp/views/general.py:597
 #, python-brace-format
 msgid "Your killmail link ({submitted_killmail_link}) is invalid or the zKillboard API is not answering at the moment. Please make sure you are using either {zkillboard_base_url}, {evekb_base_url}, {evekill_base_url} or the external link link from your in-game kill report."
 msgstr ""
 
-#: aasrp/views/general.py:673
+#: aasrp/views/general.py:675
 #, python-brace-format
 msgid "Character {victim_id} does not belong to your Auth account. Please add this character as an alt to your main and try again."
 msgstr ""
 
-#: aasrp/views/general.py:722
+#: aasrp/views/general.py:724
 msgid "SRP link marked as completed"
 msgstr ""
 
-#: aasrp/views/general.py:731 aasrp/views/general.py:769
-#: aasrp/views/general.py:832 aasrp/views/general.py:880
-#: aasrp/views/general.py:927
+#: aasrp/views/general.py:733 aasrp/views/general.py:771
+#: aasrp/views/general.py:834 aasrp/views/general.py:882
+#: aasrp/views/general.py:929
 #, python-brace-format
 msgid "Unable to locate SRP link with ID {srp_code}"
 msgstr ""
 
-#: aasrp/views/general.py:822
+#: aasrp/views/general.py:824
 #, python-brace-format
 msgid "SRP link {srp_code} (re-)activated."
 msgstr ""
 
-#: aasrp/views/general.py:870
+#: aasrp/views/general.py:872
 #, python-brace-format
 msgid "SRP link {srp_code} disabled."
 msgstr ""
 
-#: aasrp/views/general.py:917
+#: aasrp/views/general.py:919
 #, python-brace-format
 msgid "SRP link {srp_code} deleted."
 msgstr ""
