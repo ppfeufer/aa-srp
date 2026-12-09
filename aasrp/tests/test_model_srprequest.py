@@ -375,9 +375,9 @@ class TestSrpRequest(BaseTestCase):
         srp_request.refresh_from_db()
         self.assertEqual(srp_request.bonus_srp, 10.0)
 
-    def test_assigns_default_bonus_when_saved_request_still_has_zero_percentage(self):
+    def test_assigns_bonus_on_creation_when_creator_matches_bonus_group(self):
         """
-        Test that the default bonus percentage is assigned when saving an SRP request with zero percentage.
+        Test that the bonus percentage is assigned when creating an SRP request.
 
         :return:
         """
@@ -395,3 +395,27 @@ class TestSrpRequest(BaseTestCase):
 
         srp_request.refresh_from_db()
         self.assertEqual(srp_request.bonus_srp, 12.5)
+
+    def test_does_not_assign_bonus_when_updating_request(self):
+        """
+        Test that the bonus percentage is not assigned during a later save.
+
+        :return:
+        """
+
+        srp_request = SrpRequest.objects.create(
+            creator=self.user,
+            character=self.character,
+            ship=self.ship_type,
+            srp_link=self.srp_link_1,
+        )
+
+        group = Group.objects.create(name="Capital Pilots")
+        BonusGroup.objects.create(group=group, bonus_percentage=12.5)
+        self.user.groups.add(group)
+
+        srp_request.additional_info = "Updated"
+        srp_request.save()
+
+        srp_request.refresh_from_db()
+        self.assertEqual(srp_request.bonus_srp, 0.0)

@@ -48,6 +48,11 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Bonus group percentage being recalculated when accepting/rejecting SRP requests,
+  which could lead to wrong bonus percentage being displayed after such an action
+
 ## [5.14.1] - 2026-12-09
 
 ### Changed
