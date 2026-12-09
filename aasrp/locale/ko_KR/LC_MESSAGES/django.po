@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA SRP\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/\n"
-"POT-Creation-Date: 2026-12-08 11:16+0100\n"
+"POT-Creation-Date: 2026-12-09 22:12+0100\n"
 "PO-Revision-Date: 2026-07-07 08:54+0000\n"
 "Last-Translator: Author50CO <tkddlschry@gmail.com>\n"
 "Language-Team: Korean <https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/ko/>\n"
@@ -31,7 +31,7 @@ msgid "Ship Replacement"
 msgstr ""
 
 #: aasrp/admin.py:66 aasrp/models.py:158 aasrp/models.py:380
-#: aasrp/models.py:590
+#: aasrp/models.py:605
 #: aasrp/templates/aasrp/partials/dashboard/srp-links.html:69
 #: aasrp/templates/aasrp/partials/request-srp/fleet-details.html:20
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:44
@@ -197,7 +197,7 @@ msgstr "당신이 사망하게 된 경위를 설명하십시오. FC 이름, 독�
 msgid "Killboard link"
 msgstr "킬보드 링크"
 
-#: aasrp/form.py:231 aasrp/form.py:239 aasrp/models.py:410 aasrp/models.py:569
+#: aasrp/form.py:231 aasrp/form.py:239 aasrp/models.py:410 aasrp/models.py:584
 #: aasrp/templates/aasrp/ajax-render/srp-request-additional-information.html:80
 #: aasrp/templates/aasrp/partials/view-requests/requests.html:108
 #: aasrp/templates/aasrp/view-own-requests.html:25
@@ -226,7 +226,7 @@ msgstr "SRP 반환금"
 msgid "Please provide the reason this SRP request is rejected."
 msgstr "이 요청이 거부된 사유를 작성하십시오."
 
-#: aasrp/form.py:390 aasrp/models.py:434 aasrp/models.py:570
+#: aasrp/form.py:390 aasrp/models.py:434 aasrp/models.py:585
 msgid "Reject reason"
 msgstr "반송 사유"
 
@@ -242,8 +242,8 @@ msgstr "내용 (선택)"
 msgid "Please provide the reason why this former rejected SRP request is now accepted."
 msgstr "이미 거부되었던 요청이 이제서 수락된 이유를 작성하여 주십시오."
 
-#: aasrp/form.py:474 aasrp/models.py:567 aasrp/models.py:574
-#: aasrp/models.py:626
+#: aasrp/form.py:474 aasrp/models.py:582 aasrp/models.py:589
+#: aasrp/models.py:641
 #: aasrp/templates/aasrp/ajax-render/srp-request-additional-information.html:102
 msgid "Comment"
 msgstr "메모"
@@ -543,150 +543,150 @@ msgstr "요청"
 msgid "{character_name} ({user_name}) SRP request for: {ship} ({request_code})"
 msgstr "{character_name}{user_name} 에 의한 요청 {ship}{request_code}"
 
-#: aasrp/models.py:539 aasrp/models.py:600
+#: aasrp/models.py:554 aasrp/models.py:615
 msgid "SRP request"
 msgstr "SRP 요청"
 
-#: aasrp/models.py:542
+#: aasrp/models.py:557
 msgid "Insurance level"
 msgstr "보험등급"
 
-#: aasrp/models.py:544
+#: aasrp/models.py:559
 msgid "Insurance cost"
 msgstr "보험 가입금"
 
-#: aasrp/models.py:545
+#: aasrp/models.py:560
 #: aasrp/templates/aasrp/ajax-render/srp-request-additional-information.html:56
 #: aasrp/templates/aasrp/view-requests.html:45
 msgid "Insurance payout"
 msgstr "보험금"
 
-#: aasrp/models.py:553
+#: aasrp/models.py:568
 msgid "Ship insurance"
 msgstr "함선 보험"
 
-#: aasrp/models.py:554
+#: aasrp/models.py:569
 msgid "Ship insurances"
 msgstr "함선 보험"
 
-#: aasrp/models.py:568
+#: aasrp/models.py:583
 msgid "SRP request added"
 msgstr "SRP 요청 추가됨"
 
-#: aasrp/models.py:571
+#: aasrp/models.py:586
 msgid "Status changed"
 msgstr "상태 변경됨"
 
-#: aasrp/models.py:572
+#: aasrp/models.py:587
 msgid "Reviser comment"
 msgstr "수정자 의견"
 
-#: aasrp/models.py:580
+#: aasrp/models.py:595
 msgid "Comment type"
 msgstr "코멘트 종류"
 
 #. Translators: This is the time when the comment was made
-#: aasrp/models.py:608
+#: aasrp/models.py:623
 msgid "Comment time"
 msgstr "작성 시간"
 
 #. Translators: New SRP request status that might have been set
-#: aasrp/models.py:617
+#: aasrp/models.py:632
 msgid "New SRP request status"
 msgstr "새 SRP 요청 상태"
 
-#: aasrp/models.py:627
+#: aasrp/models.py:642
 msgid "Comments"
 msgstr "코멘트"
 
-#: aasrp/models.py:642
+#: aasrp/models.py:657
 #: aasrp/templates/aasrp/ajax-render/srp-request-additional-information.html:101
 msgid "User"
 msgstr "사용자"
 
-#: aasrp/models.py:646
+#: aasrp/models.py:661
 msgid "Disable notifications"
 msgstr "알람 비활성화"
 
-#: aasrp/models.py:656
+#: aasrp/models.py:671
 msgid "In-game UI character"
 msgstr ""
 
-#: aasrp/models.py:658
+#: aasrp/models.py:673
 msgid "Character used to open information windows in your EVE client from the SRP requests view"
 msgstr ""
 
-#: aasrp/models.py:669 aasrp/models.py:670
+#: aasrp/models.py:684 aasrp/models.py:685
 #, fuzzy
 #| msgid "settings"
 msgid "User settings"
 msgstr "설정"
 
-#: aasrp/models.py:684
+#: aasrp/models.py:699
 msgid "SRP team Discord channel ID"
 msgstr "SRP 팀 디스코드 채널 아이디"
 
-#: aasrp/models.py:686
+#: aasrp/models.py:701
 msgid "Loss value source"
 msgstr "손실금 출처"
 
-#: aasrp/models.py:687
+#: aasrp/models.py:702
 msgid "Payout receiver"
 msgstr ""
 
-#: aasrp/models.py:688
+#: aasrp/models.py:703
 #, fuzzy
 #| msgid "Payout amount"
 msgid "Payout editable mode"
 msgstr "반환 금액"
 
-#: aasrp/models.py:695
+#: aasrp/models.py:710
 msgid "Popup"
 msgstr ""
 
-#: aasrp/models.py:696
+#: aasrp/models.py:711
 msgid "Inline"
 msgstr ""
 
-#: aasrp/models.py:703
+#: aasrp/models.py:718
 msgid "Requestor's main character"
 msgstr ""
 
-#: aasrp/models.py:704
+#: aasrp/models.py:719
 msgid "The character that lost the ship"
 msgstr ""
 
-#: aasrp/models.py:711
+#: aasrp/models.py:726
 msgid "Fitted value (Ship and Fitting)"
 msgstr "피팅 금액 (헐+피팅)"
 
-#: aasrp/models.py:712
+#: aasrp/models.py:727
 msgid "Total value (Ship, Fitting and Cargo)"
 msgstr "총액 (헐, 피팅, 카고)"
 
-#: aasrp/models.py:725
+#: aasrp/models.py:740
 msgid "The source for the loss value of a killmail. Fitted value is the value of the ship and its fitting. Total value is the value of the ship, its fitting and the cargo. (Default: Total value)"
 msgstr "킬메일의 손실 금액에 대한 자료입니다. 함선 금액은 피팅된 모듈과 헐의 가격이며, 총액은 카고의 화물을 포함합니다.(기본값:총액)"
 
-#: aasrp/models.py:737
+#: aasrp/models.py:752
 msgid "Who should receive the payout for an approved SRP request? The requestor's main character or the character that lost the ship. (Default: Requestor's main character)"
 msgstr ""
 
-#: aasrp/models.py:748
+#: aasrp/models.py:763
 msgid "How should the payout amount be edited? Popup will open a popup window to edit the payout amount. Inline will allow editing the payout amount directly in the table. (Default: Popup)"
 msgstr ""
 
-#: aasrp/models.py:765
+#: aasrp/models.py:780
 #, fuzzy
 #| msgid "Settings"
 msgid "Setting"
 msgstr "설정"
 
-#: aasrp/models.py:766
+#: aasrp/models.py:781
 msgid "Settings"
 msgstr "설정"
 
-#: aasrp/models.py:776
+#: aasrp/models.py:791
 msgid "AA-SRP settings"
 msgstr "SRP 설정"
 

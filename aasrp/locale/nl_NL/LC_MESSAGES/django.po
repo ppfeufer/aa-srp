@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA SRP\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/\n"
-"POT-Creation-Date: 2026-12-08 11:16+0100\n"
+"POT-Creation-Date: 2026-12-09 22:12+0100\n"
 "PO-Revision-Date: 2026-09-05 10:58+0000\n"
 "Last-Translator: Peter Pfeufer <info@ppfeufer.de>\n"
 "Language-Team: Dutch <https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/nl/>\n"
@@ -29,7 +29,7 @@ msgid "Ship Replacement"
 msgstr "Schip Vervanging"
 
 #: aasrp/admin.py:66 aasrp/models.py:158 aasrp/models.py:380
-#: aasrp/models.py:590
+#: aasrp/models.py:605
 #: aasrp/templates/aasrp/partials/dashboard/srp-links.html:69
 #: aasrp/templates/aasrp/partials/request-srp/fleet-details.html:20
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:44
@@ -195,7 +195,7 @@ msgstr ""
 msgid "Killboard link"
 msgstr ""
 
-#: aasrp/form.py:231 aasrp/form.py:239 aasrp/models.py:410 aasrp/models.py:569
+#: aasrp/form.py:231 aasrp/form.py:239 aasrp/models.py:410 aasrp/models.py:584
 #: aasrp/templates/aasrp/ajax-render/srp-request-additional-information.html:80
 #: aasrp/templates/aasrp/partials/view-requests/requests.html:108
 #: aasrp/templates/aasrp/view-own-requests.html:25
@@ -224,7 +224,7 @@ msgstr ""
 msgid "Please provide the reason this SRP request is rejected."
 msgstr ""
 
-#: aasrp/form.py:390 aasrp/models.py:434 aasrp/models.py:570
+#: aasrp/form.py:390 aasrp/models.py:434 aasrp/models.py:585
 msgid "Reject reason"
 msgstr ""
 
@@ -240,8 +240,8 @@ msgstr ""
 msgid "Please provide the reason why this former rejected SRP request is now accepted."
 msgstr ""
 
-#: aasrp/form.py:474 aasrp/models.py:567 aasrp/models.py:574
-#: aasrp/models.py:626
+#: aasrp/form.py:474 aasrp/models.py:582 aasrp/models.py:589
+#: aasrp/models.py:641
 #: aasrp/templates/aasrp/ajax-render/srp-request-additional-information.html:102
 msgid "Comment"
 msgstr ""
@@ -531,144 +531,144 @@ msgstr ""
 msgid "{character_name} ({user_name}) SRP request for: {ship} ({request_code})"
 msgstr ""
 
-#: aasrp/models.py:539 aasrp/models.py:600
+#: aasrp/models.py:554 aasrp/models.py:615
 msgid "SRP request"
 msgstr ""
 
-#: aasrp/models.py:542
+#: aasrp/models.py:557
 msgid "Insurance level"
 msgstr ""
 
-#: aasrp/models.py:544
+#: aasrp/models.py:559
 msgid "Insurance cost"
 msgstr ""
 
-#: aasrp/models.py:545
+#: aasrp/models.py:560
 #: aasrp/templates/aasrp/ajax-render/srp-request-additional-information.html:56
 #: aasrp/templates/aasrp/view-requests.html:45
 msgid "Insurance payout"
 msgstr ""
 
-#: aasrp/models.py:553
+#: aasrp/models.py:568
 msgid "Ship insurance"
 msgstr ""
 
-#: aasrp/models.py:554
+#: aasrp/models.py:569
 msgid "Ship insurances"
 msgstr ""
 
-#: aasrp/models.py:568
+#: aasrp/models.py:583
 msgid "SRP request added"
 msgstr ""
 
-#: aasrp/models.py:571
+#: aasrp/models.py:586
 msgid "Status changed"
 msgstr ""
 
-#: aasrp/models.py:572
+#: aasrp/models.py:587
 msgid "Reviser comment"
 msgstr ""
 
-#: aasrp/models.py:580
+#: aasrp/models.py:595
 msgid "Comment type"
 msgstr ""
 
 #. Translators: This is the time when the comment was made
-#: aasrp/models.py:608
+#: aasrp/models.py:623
 msgid "Comment time"
 msgstr ""
 
 #. Translators: New SRP request status that might have been set
-#: aasrp/models.py:617
+#: aasrp/models.py:632
 msgid "New SRP request status"
 msgstr ""
 
-#: aasrp/models.py:627
+#: aasrp/models.py:642
 msgid "Comments"
 msgstr ""
 
-#: aasrp/models.py:642
+#: aasrp/models.py:657
 #: aasrp/templates/aasrp/ajax-render/srp-request-additional-information.html:101
 msgid "User"
 msgstr "Gebruiker"
 
-#: aasrp/models.py:646
+#: aasrp/models.py:661
 msgid "Disable notifications"
 msgstr ""
 
-#: aasrp/models.py:656
+#: aasrp/models.py:671
 msgid "In-game UI character"
 msgstr ""
 
-#: aasrp/models.py:658
+#: aasrp/models.py:673
 msgid "Character used to open information windows in your EVE client from the SRP requests view"
 msgstr ""
 
-#: aasrp/models.py:669 aasrp/models.py:670
+#: aasrp/models.py:684 aasrp/models.py:685
 msgid "User settings"
 msgstr ""
 
-#: aasrp/models.py:684
+#: aasrp/models.py:699
 msgid "SRP team Discord channel ID"
 msgstr ""
 
-#: aasrp/models.py:686
+#: aasrp/models.py:701
 msgid "Loss value source"
 msgstr ""
 
-#: aasrp/models.py:687
+#: aasrp/models.py:702
 msgid "Payout receiver"
 msgstr ""
 
-#: aasrp/models.py:688
+#: aasrp/models.py:703
 msgid "Payout editable mode"
 msgstr ""
 
-#: aasrp/models.py:695
+#: aasrp/models.py:710
 msgid "Popup"
 msgstr ""
 
-#: aasrp/models.py:696
+#: aasrp/models.py:711
 msgid "Inline"
 msgstr ""
 
-#: aasrp/models.py:703
+#: aasrp/models.py:718
 msgid "Requestor's main character"
 msgstr ""
 
-#: aasrp/models.py:704
+#: aasrp/models.py:719
 msgid "The character that lost the ship"
 msgstr ""
 
-#: aasrp/models.py:711
+#: aasrp/models.py:726
 msgid "Fitted value (Ship and Fitting)"
 msgstr ""
 
-#: aasrp/models.py:712
+#: aasrp/models.py:727
 msgid "Total value (Ship, Fitting and Cargo)"
 msgstr ""
 
-#: aasrp/models.py:725
+#: aasrp/models.py:740
 msgid "The source for the loss value of a killmail. Fitted value is the value of the ship and its fitting. Total value is the value of the ship, its fitting and the cargo. (Default: Total value)"
 msgstr ""
 
-#: aasrp/models.py:737
+#: aasrp/models.py:752
 msgid "Who should receive the payout for an approved SRP request? The requestor's main character or the character that lost the ship. (Default: Requestor's main character)"
 msgstr ""
 
-#: aasrp/models.py:748
+#: aasrp/models.py:763
 msgid "How should the payout amount be edited? Popup will open a popup window to edit the payout amount. Inline will allow editing the payout amount directly in the table. (Default: Popup)"
 msgstr ""
 
-#: aasrp/models.py:765
+#: aasrp/models.py:780
 msgid "Setting"
 msgstr ""
 
-#: aasrp/models.py:766
+#: aasrp/models.py:781
 msgid "Settings"
 msgstr ""
 
-#: aasrp/models.py:776
+#: aasrp/models.py:791
 msgid "AA-SRP settings"
 msgstr ""
 
