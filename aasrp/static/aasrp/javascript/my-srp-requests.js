@@ -7,8 +7,8 @@ $(document).ready(() => {
         tableUserSrpRequests: $('#table_tab-user-srp-requests'),
         totalSrpCost: $('#srp-dashboard-user-isk-cost-amount')
     };
-    const custom_dt_filter = {
-        request_status: $('#filter-request-status'),
+    const customDtFilter = {
+        request_status: $('#filter-request-status'), // jshint ignore:line
         ship: $('#filter-ship'),
         character: $('#filter-character')
     };
@@ -32,6 +32,8 @@ $(document).ready(() => {
         killboardLink: 10 // Invisible: Killboard Link (for internal use, not displayed to users)
     };
 
+    console.log('CSRF Token:', aaSrpSettings.csrfToken); // Log the CSRF token for debugging purposes
+
     // Initialize DataTable with server-side processing
     const dt = new DataTable(element.tableUserSrpRequests, {
         ...aaSrpSettings.dataTables,
@@ -39,9 +41,11 @@ $(document).ready(() => {
         serverSide: true, // Enable server-side processing
         ajax: {
             url: aaSrpSettings.url.userSrpRequests,
+            type: 'POST',
+            headers: {'X-CSRFToken': aaSrpSettings.csrfToken},
             data: (data) => {
                 const mappedFilters = Object.fromEntries(
-                    Object.entries(custom_dt_filter).map(([key, $el]) => [`dropdown_filter[${key}]`, $el.val()])
+                    Object.entries(customDtFilter).map(([key, $el]) => [`dropdown_filter[${key}]`, $el.val()])
                 );
 
                 return {...data, ...mappedFilters};
@@ -152,7 +156,7 @@ $(document).ready(() => {
         ],
         initComplete: () => {
             // Redraw table when filter values change
-            Object.values(custom_dt_filter).forEach(($el) => {
+            Object.values(customDtFilter).forEach(($el) => {
                 $el.on('change', () => dt.draw());
             });
 

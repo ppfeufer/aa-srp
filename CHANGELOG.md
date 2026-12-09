@@ -48,6 +48,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Changed
+
+- Switched server-side DataTables to POST
+
 ## [5.14.0] - 2026-12-07
 
 ### Removed

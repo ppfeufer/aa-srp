@@ -30,6 +30,7 @@
          * Passing some setting to our JS
          */
         const aaSrpJsSettingsOverride = {
+            csrfToken: '{{ csrf_token }}',
             url: {
                 userSrpRequests: '{% url "aasrp:ajax_own_srp_requests_data" %}'
             },

@@ -58,7 +58,7 @@ class DashboardSrpLinksView(PermissionRequiredMixin, DataTablesView):
 
     def get_model_qs(
         self, request: HttpRequest, *args, **kwargs  # pylint: disable=unused-argument
-    ) -> QuerySet[SrpLink]:
+    ) -> QuerySet:
         """
         Get the queryset for the model.
 
@@ -94,11 +94,11 @@ class DashboardSrpLinksView(PermissionRequiredMixin, DataTablesView):
             srp_links = srp_links.filter(srp_status=SrpLink.Status.ACTIVE)
 
         # Custom filters
-        get_params = request.GET.dict()
+        post_params = request.POST.dict()
 
         # Filter for SRP links that have pending requests
         filter_has_requests = (
-            get_params.get("filter[has_requests]", "false").lower() == "true"
+            post_params.get("filter[has_requests]", "false").lower() == "true"
         )
 
         if filter_has_requests:
