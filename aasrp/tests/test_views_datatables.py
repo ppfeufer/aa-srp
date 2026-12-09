@@ -411,7 +411,7 @@ class TestSrpRequestsView(BaseTestCase):
         )
         self.view = view_requests.SrpRequestsView()
         self.view.request = MagicMock(user=self.user)
-        self.request = MagicMock(user=self.user, GET=QueryDict())
+        self.request = MagicMock(user=self.user, GET=QueryDict(), POST=QueryDict())
         self.srp_link = SrpLink.objects.create(
             srp_code="SRP001", creator=self.user, fleet_time=timezone.now()
         )
@@ -509,7 +509,7 @@ class TestSrpRequestsView(BaseTestCase):
             request_status=SrpRequest.Status.PENDING,
             srp_link=self.srp_link,
         )
-        self.request.GET = QueryDict(
+        self.request.POST = QueryDict(
             f"filter[request_status]={SrpRequest.Status.APPROVED}"
         )
 

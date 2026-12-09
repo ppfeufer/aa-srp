@@ -197,9 +197,9 @@ class SrpRequestsView(PermissionRequiredMixin, DataTablesView):
         )
 
         # Custom filters
-        get_params = request.GET.dict()
+        post_params = request.POST.dict()
 
-        filter_request_status = get_params.get("filter[request_status]", None)
+        filter_request_status = post_params.get("filter[request_status]", None)
 
         if filter_request_status:
             logger.debug(

@@ -240,6 +240,8 @@ $(document).ready(() => {
         ...aaSrpSettings.dataTables,
         ajax: {
             url: aaSrpSettings.url.requestsForSrpLink,
+            type: 'POST',
+            headers: {'X-CSRFToken': aaSrpSettings.csrfToken},
             error: (xhr, error) => console.error('Error fetching data:', xhr, error)
         },
         columnDefs: columnDefs,
