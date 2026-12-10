@@ -50,6 +50,8 @@ Section Order:
 
 ### Fixed
 
+- Update total and pending SRP cost in the dashboard when changing the payout amount
+  of a request
 - Bulk actions not being displayed after table redraw when filtering the table (#649)
 
 ## [5.14.2] - 2026-12-09

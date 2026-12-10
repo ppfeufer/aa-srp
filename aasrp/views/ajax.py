@@ -793,6 +793,47 @@ def srp_link_update_total_cost(request: WSGIRequest, srp_code: str) -> JsonRespo
     )
 
 
+@permissions_required(("aasrp.manage_srp", "aasrp.manage_srp_requests"))
+def srp_link_get_cost(request: WSGIRequest, srp_code: str) -> JsonResponse:
+    """
+    Handle an AJAX request to retrieve the total cost of an SRP (Ship Replacement Program) link.
+
+    This view processes a POST request and returns a JSON response containing the total cost of an SRP link
+    identified by its unique SRP code.
+
+    :param request: The HTTP request object.
+    :type request: WSGIRequest
+    :param srp_code: The unique code identifying the SRP link.
+    :type srp_code: str
+    :return: A JSON response containing the total cost of the SRP link.
+    :rtype: JsonResponse
+    """
+
+    logger.debug("Received request to get total cost for SRP link: %s", srp_code)
+
+    if request.method == "POST":
+        try:
+            srp_link = SrpLink.objects.get(srp_code=srp_code)
+
+            return JsonResponse(
+                data={
+                    "success": True,
+                    "total_cost": srp_link.total_cost,
+                    "pending_cost": srp_link.pending_cost,
+                },
+                safe=False,
+            )
+        except SrpLink.DoesNotExist:
+            return JsonResponse(
+                data={"success": False, "message": _("SRP link not found")}, safe=False
+            )
+
+    # Return a failure response if the request method is not POST or an error occurs
+    return JsonResponse(
+        data={"success": False, "message": _("Invalid request method")}, safe=False
+    )
+
+
 @permission_required("aasrp.basic_access")
 def get_srp_links(request: WSGIRequest, status: str | None = None) -> JsonResponse:
     """
