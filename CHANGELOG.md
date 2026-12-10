@@ -48,6 +48,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Bulk actions not being displayed after table redraw when filtering the table (#649)
+
 ## [5.14.2] - 2026-12-09
 
 ### Fixed
