@@ -23,35 +23,6 @@ $(document).ready(() => {
         fleetTimeElement.html(moment(fleetTime).utc().format(aaSrpSettings.datetimeFormat));
     }
 
-    /**
-     * Update total notifications badge in sidebar menu
-     */
-    const updateTotalNotificationsBadge = () => {
-        const badges = [];
-        let notificationCount = 0;
-
-        document.querySelectorAll('#sidebar-menu .badge').forEach((b) => {
-            const li = b.closest('li');
-
-            if (!li || !li.querySelector('ul.collapse')) {
-                badges.push(b);
-                notificationCount += parseInt(b.textContent);
-            }
-        });
-
-        if (badges.length > 0 && notificationCount > 0) {
-            const notificationBadge = $('span.sidemenu-total-notifications-badge');
-
-            if (notificationCount === 0) {
-                notificationBadge.remove();
-
-                return;
-            }
-
-            notificationBadge.text(String(notificationCount));
-        }
-    };
-
     const payoutEditableMode = aaSrpSettings.payoutEditableMode || 'popup';
 
     // DataTable column indices for easier reference
@@ -236,12 +207,17 @@ $(document).ready(() => {
      *
      * @type {*|jQuery}
      */
-    const dt = new DataTable(element.srpRequestsTable, {
+    // eslint-disable-next-line
+    const dt = new DataTable(element.srpRequestsTable, { // jshint ignore:line
         ...aaSrpSettings.dataTables,
         ajax: {
             url: aaSrpSettings.url.requestsForSrpLink,
             type: 'POST',
             headers: {'X-CSRFToken': aaSrpSettings.csrfToken},
+            data: (data) => ({
+                ...data,
+                'filter[request_status]': $('input[name="srp-request-status-filter"]:checked').val()
+            }),
             error: (xhr, error) => console.error('Error fetching data:', xhr, error)
         },
         columnDefs: columnDefs,
@@ -312,69 +288,20 @@ $(document).ready(() => {
             // Show bootstrap tooltips
             _bootstrapTooltip({selector: '#table_aasrp_srp_requests'});
 
-            dt.on('draw', () => {
-                _bootstrapTooltip({selector: '#table_aasrp_srp_requests'});
-            });
+            // Initialize bulk action window
+            _bulkActionWindow();
 
             // Make the SRP payout field editable for pending and rejected requests.
-            element.srpRequestsTable.editable({
-                // container: '.aa-srp',
-                selector: editablePayoutSelector,
-                title: aaSrpSettings.translation.changeSrpPayoutHeader,
-                type: 'number',
-                placement: 'top',
-                highlight: 'rgb(170 255 128)',
-                mode: payoutEditableMode,
-                /**
-                 * This needs to be exactly as it is, otherwise the number
-                 * formatter will not work correctly after the edit.
-                 *
-                 * @returns {boolean}
-                 */
-                display: () => false,
-                /**
-                 * On success…
-                 *
-                 * Arrow functions don't work here since we need `$(this)`.
-                 *
-                 * @param response
-                 * @param newValue
-                 */
-                success: function (response, newValue) {
-                    _refreshSrpAmountField($(this), newValue);
-                },
-                /**
-                 * Check if input is not empty
-                 *
-                 * @param {string} value
-                 * @returns {string}
-                 */
-                validate: (value) => {
-                    if (value === '') {
-                        return aaSrpSettings.translation.editableValidate;
-                    }
-                }
-            });
+            // Does not need to be called on every draw event, since the editable
+            // plugin is already initialized and will handle new rows automatically.
+            _editablePayoutField();
 
-            /**
-             * Bulk actions window
-             */
-            const elementBulkActionsCheckboxes = $('td.srp-request-bulk-actions-checkbox input.srp-requests-bulk-action');
-            elementBulkActionsCheckboxes.each((i, checkbox) => {
-                $(checkbox).change(() => {
-                    const checkedCheckboxes = $(elementBulkActionsCheckboxes).filter(':checked');
-
-                    if (checkedCheckboxes.length > 0) {
-                        element.bulkActions.removeClass('d-none');
-                    } else {
-                        element.bulkActions.addClass('d-none');
-                    }
-                });
+            // Refire certain functions after each draw event.
+            dt.on('draw', () => {
+                _bootstrapTooltip({selector: '#table_aasrp_srp_requests'});
+                _bulkActionWindow();
             });
         }
-    });
-    dt.on('preXhr.dt', (e, settings, data) => {
-        data['filter[request_status]'] = $('input[name="srp-request-status-filter"]:checked').val();
     });
 
     /* Helper Functions
@@ -385,6 +312,7 @@ $(document).ready(() => {
      *
      * @param valueField
      * @param {int|string} newValue
+     * @return {void}
      * @private
      */
     const _refreshSrpAmountField = (valueField, newValue) => {
@@ -411,9 +339,13 @@ $(document).ready(() => {
         };
 
         elementSrpPayoutAmount.approved.each((i, payoutElement) => {
+            void i;
+
             totalSrpAmount += parseInt(payoutElement.getAttribute('data-value') || 0);
         });
         elementSrpPayoutAmount.pending.each((i, payoutElement) => {
+            void i;
+
             pendingSrpAmount += parseInt(payoutElement.getAttribute('data-value') || 0);
         });
 
@@ -429,6 +361,7 @@ $(document).ready(() => {
      * Helper function: Reloading SRP calculation in our DataTable
      *
      * @param {object} summary Fleet-wide request counts and payout totals
+     * @return {void}
      * @private
      */
     const _reloadSrpCalculations = (summary) => {
@@ -440,7 +373,7 @@ $(document).ready(() => {
             url: aaSrpSettings.url.updateTotalCost,
             csrfToken: aaSrpSettings.csrfToken,
             payload: {
-                total_cost: totalSrpAmount
+                total_cost: totalSrpAmount // jshint ignore:line
             },
             responseIsJson: true
         })
@@ -469,11 +402,44 @@ $(document).ready(() => {
      * Helper function: Unbind click event for modal confirm buttons
      *
      * @param {jQuery | HTMLElement} element
+     * @return {void}
      * @private
      */
     const _unbindClickEvent = (element) => {
         // Unbind click events for the modal confirm buttons
         element.unbind('click');
+    };
+
+    /**
+     * Helper function: Update total notifications badge
+     *
+     * @return {void}
+     * @private
+     */
+    const _updateTotalNotificationsBadge = () => {
+        const badges = [];
+        let notificationCount = 0;
+
+        document.querySelectorAll('#sidebar-menu .badge').forEach((b) => {
+            const li = b.closest('li');
+
+            if (!li || !li.querySelector('ul.collapse')) {
+                badges.push(b);
+                notificationCount += parseInt(b.textContent);
+            }
+        });
+
+        if (badges.length > 0 && notificationCount > 0) {
+            const notificationBadge = $('span.sidemenu-total-notifications-badge');
+
+            if (notificationCount === 0) {
+                notificationBadge.remove();
+
+                return;
+            }
+
+            notificationBadge.text(String(notificationCount));
+        }
     };
 
     /**
@@ -489,16 +455,16 @@ $(document).ready(() => {
                 _reloadSrpCalculations(response.summary);
             });
 
-            if (data.pending_requests >= 0) {
+            if (data.pending_requests >= 0) { // jshint ignore:line
                 const target = $(`a[href="${aaSrpSettings.url.base}"] + span.badge`);
 
-                if (data.pending_requests === 0) {
+                if (data.pending_requests === 0) { // jshint ignore:line
                     target.remove();
                 } else {
-                    target.text(data.pending_requests);
+                    target.text(data.pending_requests); // jshint ignore:line
                 }
 
-                updateTotalNotificationsBadge();
+                _updateTotalNotificationsBadge();
             }
         }
     };
@@ -513,7 +479,11 @@ $(document).ready(() => {
         const elementBulkActionsCheckboxes = $('td.srp-request-bulk-actions-checkbox input.srp-requests-bulk-action');
         const checkedCheckboxes = $(elementBulkActionsCheckboxes).filter(':checked');
 
-        return checkedCheckboxes.map((index, checkbox) => $(checkbox).attr('name')).get();
+        return checkedCheckboxes.map((index, checkbox) => {
+            void index;
+
+            return $(checkbox).attr('name');
+        }).get();
     };
 
     /**
@@ -526,7 +496,87 @@ $(document).ready(() => {
         const elementBulkActionsCheckboxes = $('td.srp-request-bulk-actions-checkbox input.srp-requests-bulk-action');
         const checkedCheckboxes = $(elementBulkActionsCheckboxes).filter(':checked');
 
-        return checkedCheckboxes.map((index, checkbox) => $(checkbox)).get();
+        return checkedCheckboxes.map((index, checkbox) => {
+            void index;
+
+            return $(checkbox);
+        }).get();
+    };
+
+    /**
+     * Helper function: Bulk action window
+     *
+     * Attach change event listeners to the bulk action checkboxes to show or hide
+     * the bulk actions window based on the number of selected checkboxes.
+     *
+     * @return {void}
+     * @private
+     */
+    const _bulkActionWindow = () => {
+        const elementBulkActionsCheckboxes = $('td.srp-request-bulk-actions-checkbox input.srp-requests-bulk-action');
+
+        elementBulkActionsCheckboxes.each((i, checkbox) => {
+            void i;
+
+            $(checkbox).change(() => {
+                const checkedCheckboxes = $(elementBulkActionsCheckboxes).filter(':checked');
+
+                if (checkedCheckboxes.length > 0) {
+                    element.bulkActions.removeClass('d-none');
+                } else {
+                    element.bulkActions.addClass('d-none');
+                }
+            });
+        });
+    };
+
+    /**
+     * Helper function: Make the SRP payout field editable for pending and rejected requests.
+     *
+     * @return {void}
+     * @private
+     */
+    const _editablePayoutField = () => {
+        element.srpRequestsTable.editable({
+            // container: '.aa-srp',
+            selector: editablePayoutSelector,
+            title: aaSrpSettings.translation.changeSrpPayoutHeader,
+            type: 'number',
+            placement: 'top',
+            highlight: 'rgb(170 255 128)',
+            mode: payoutEditableMode,
+            /**
+             * This needs to be exactly as it is, otherwise the number
+             * formatter will not work correctly after the edit.
+             *
+             * @returns {boolean}
+             */
+            display: () => false,
+            /**
+             * On success…
+             *
+             * Arrow functions don't work here since we need `$(this)`.
+             *
+             * @param response
+             * @param newValue
+             */
+            success: function (response, newValue) {
+                void response;
+
+                _refreshSrpAmountField($(this), newValue);
+            },
+            /**
+             * Check if input is not empty
+             *
+             * @param {string} value
+             * @returns {string}
+             */
+            validate: (value) => {
+                if (value === '') {
+                    return aaSrpSettings.translation.editableValidate;
+                }
+            }
+        });
     };
 
     /*  Modals
@@ -742,12 +792,12 @@ $(document).ready(() => {
                         const selectElement = modalSrpChangeLink.find('select[name="srp_link"]');
                         selectElement.empty();
 
-                        data.srp_links.forEach((link) => {
+                        data.srp_links.forEach((link) => { // jshint ignore:line
                             const option = $('<option></option>')
-                                .attr('value', link.srp_code)
-                                .text(`${link.srp_name} (${link.creator_name})`);
+                                .attr('value', link.srp_code) // jshint ignore:line
+                                .text(`${link.srp_name} (${link.creator_name})`); // jshint ignore:line
 
-                            if (link.srp_code === srpLinkCode) {
+                            if (link.srp_code === srpLinkCode) { // jshint ignore:line
                                 option.attr('selected', 'selected');
                             }
 
@@ -808,7 +858,7 @@ $(document).ready(() => {
                         url: url,
                         csrfToken: csrfMiddlewareToken,
                         payload: {
-                            srp_request_codes: checkedValues
+                            srp_request_codes: checkedValues // jshint ignore:line
                         },
                         responseIsJson: true
                     })
@@ -853,7 +903,7 @@ $(document).ready(() => {
                         url: url,
                         csrfToken: csrfMiddlewareToken,
                         payload: {
-                            srp_request_codes: checkedValues
+                            srp_request_codes: checkedValues // jshint ignore:line
                         },
                         responseIsJson: true
                     })
@@ -954,6 +1004,8 @@ $(document).ready(() => {
         current
             .off('hidden.aasrpNextPayout')
             .one('hidden.aasrpNextPayout', (hiddenEvent, reason) => {
+                void hiddenEvent;
+
                 if (reason === 'save' || reason === 'nochange') {
                     const editablePayouts = element.srpRequestsTable.find(editablePayoutSelector);
 
