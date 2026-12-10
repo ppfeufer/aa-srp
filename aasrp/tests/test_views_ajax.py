@@ -24,6 +24,7 @@ from aasrp.tests import BaseTestCase
 from aasrp.tests.utils import create_fake_user, random_id
 from aasrp.views.ajax import (
     get_srp_links,
+    srp_link_get_cost,
     srp_link_update_total_cost,
     srp_request_approve,
     srp_request_change_srp_link,
@@ -1326,4 +1327,111 @@ class TestSrpRequestChangeSrpLink(BaseViewsTestCase):
         self.assertEqual(
             json.loads(response.content),
             {"success": False, "message": "SRP request not found"},
+        )
+
+
+class TestSrpLinkGetCost(BaseViewsTestCase):
+    """
+    Tests for the srp_link_get_cost view.
+    """
+
+    def test_returns_total_and_pending_cost_for_existing_link(self):
+        """
+        Test that the view returns the total and pending cost for an existing SRP link.
+
+        :return:
+        """
+
+        SrpRequest.objects.create(
+            srp_link=self.srp_link_active,
+            request_status=SrpRequest.Status.PENDING,
+            payout_amount=250000,
+        )
+        SrpRequest.objects.create(
+            srp_link=self.srp_link_active,
+            request_status=SrpRequest.Status.PENDING,
+            payout_amount=750000,
+        )
+        self.srp_link_active.total_cost = 1250000
+        self.srp_link_active.save()
+        request = MagicMock(method="POST")
+
+        response = srp_link_get_cost(request, self.srp_link_active.srp_code)
+
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertEqual(
+            json.loads(response.content),
+            {"success": True, "total_cost": 1250000, "pending_cost": 1000000},
+        )
+
+    def test_returns_zero_pending_cost_when_no_requests_exist(self):
+        """
+        Test that the view returns zero pending cost when no SRP requests exist for the link.
+
+        :return:
+        """
+
+        request = MagicMock(method="POST")
+
+        response = srp_link_get_cost(request, self.srp_link_active.srp_code)
+
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertEqual(json.loads(response.content)["pending_cost"], 0)
+
+    def test_ignores_approved_and_rejected_requests_when_calculating_pending_cost(self):
+        """
+        Test that the view ignores approved and rejected SRP requests when calculating pending cost.
+
+        :return:
+        """
+
+        SrpRequest.objects.create(
+            srp_link=self.srp_link_active,
+            request_status=SrpRequest.Status.APPROVED,
+            payout_amount=400000,
+        )
+        SrpRequest.objects.create(
+            srp_link=self.srp_link_active,
+            request_status=SrpRequest.Status.REJECTED,
+            payout_amount=600000,
+        )
+        request = MagicMock(method="POST")
+
+        response = srp_link_get_cost(request, self.srp_link_active.srp_code)
+
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertEqual(json.loads(response.content)["pending_cost"], 0)
+
+    def test_returns_link_not_found_for_unknown_srp_code(self):
+        """
+        Test that the view returns an error when an unknown SRP code is provided.
+
+        :return:
+        """
+
+        request = MagicMock(method="POST")
+
+        response = srp_link_get_cost(request, "unknown_srp_code")
+
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertEqual(
+            json.loads(response.content),
+            {"success": False, "message": "SRP link not found"},
+        )
+
+    def test_rejects_non_post_requests(self):
+        """
+        Test that the view rejects non-POST requests.
+
+        :return:
+        """
+
+        request = MagicMock(method="GET")
+
+        response = srp_link_get_cost(request, self.srp_link_active.srp_code)
+
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertEqual(
+            json.loads(response.content),
+            {"success": False, "message": "Invalid request method"},
         )

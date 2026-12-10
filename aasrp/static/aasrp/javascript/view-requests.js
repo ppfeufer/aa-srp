@@ -308,53 +308,30 @@ $(document).ready(() => {
     --------------------------------------------------------------------------------- */
 
     /**
-     * Helper function: Refresh the Payout Amount field
+     * Helper function: Refresh the total and pending SRP amount fields in the dashboard.
      *
-     * @param valueField
-     * @param {int|string} newValue
      * @return {void}
      * @private
      */
-    const _refreshSrpAmountField = (valueField, newValue) => {
-        newValue = parseInt(newValue);
-
-        // Update payout value formatted
-        // const newValueFormatted = `${new Intl.NumberFormat(aaSrpSettings.locale).format(newValue)} ISK`;
-        const newValueFormatted = _formatCurrency(newValue);
-
-        // Update the element
-        valueField
-            .attr('data-value', newValue === 0 ? null : newValue)
-            .addClass('srp-payout-amount-changed')
-            .html(newValueFormatted);
-
-        // Update fleet total SRP amount
-        let totalSrpAmount = 0;
-        let pendingSrpAmount = 0;
-
-        const elementSrpPayoutAmount = {
-            approved: $('#table_aasrp_srp_requests .srp-request-status-approved .srp-payout-amount'),
-            pending: $('#table_aasrp_srp_requests .srp-request-status-pending .srp-payout-amount'),
-            rejected: $('#table_aasrp_srp_requests .srp-request-status-rejected .srp-payout-amount')
-        };
-
-        elementSrpPayoutAmount.approved.each((i, payoutElement) => {
-            void i;
-
-            totalSrpAmount += parseInt(payoutElement.getAttribute('data-value') || 0);
-        });
-        elementSrpPayoutAmount.pending.each((i, payoutElement) => {
-            void i;
-
-            pendingSrpAmount += parseInt(payoutElement.getAttribute('data-value') || 0);
-        });
-
-        element.totalSrpCost.html(_formatCurrency(totalSrpAmount));
-        element.pendingSrpCost.html(_formatCurrency(pendingSrpAmount));
-
-        // Update copy to clipboard icon value
-        const copyToClipboard = valueField.parent().parent().find('.copy-to-clipboard-icon i');
-        copyToClipboard.attr('data-clipboard-text', newValue);
+    const _refreshSrpAmountFields = () => {
+        fetchPost({
+            url: aaSrpSettings.url.getTotalCost,
+            csrfToken: aaSrpSettings.csrfToken,
+            responseIsJson: true
+        })
+            .then((data) => {
+                if (data.success === true) {
+                    // Update fleet total SRP amount
+                    element.totalSrpCost.html(_formatCurrency(data.total_cost)); // jshint ignore:line
+                    // Update fleet pending SRP amount
+                    element.pendingSrpCost.html(_formatCurrency(data.pending_cost)); // jshint ignore:line
+                } else {
+                    console.error('Error updating total cost:', data.message);
+                }
+            })
+            .catch((error) => {
+                console.error('Error updating total cost:', error);
+            });
     };
 
     /**
@@ -563,7 +540,17 @@ $(document).ready(() => {
             success: function (response, newValue) {
                 void response;
 
-                _refreshSrpAmountField($(this), newValue);
+                // Update the edited field with the new value and mark it as changed
+                $(this)
+                    .attr('data-value', newValue === 0 ? null : newValue)
+                    .addClass('srp-payout-amount-changed')
+                    .html(_formatCurrency(newValue))
+                    .parent()
+                    .parent()
+                    .find('.copy-to-clipboard-icon i')
+                    .attr('data-clipboard-text', newValue);
+
+                _refreshSrpAmountFields();
             },
             /**
              * Check if input is not empty
