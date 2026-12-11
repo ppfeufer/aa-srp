@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA SRP\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/\n"
-"POT-Creation-Date: 2026-12-09 22:12+0100\n"
+"POT-Creation-Date: 2026-12-10 13:47+0100\n"
 "PO-Revision-Date: 2026-11-12 22:41+0000\n"
 "Last-Translator: s0k0l -_- <salarysalo@gmail.com>\n"
 "Language-Team: Ukrainian <https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/uk/>\n"
@@ -932,7 +932,6 @@ msgid "AAR"
 msgstr "AAR (звіт)"
 
 #: aasrp/templates/aasrp/partials/dashboard/srp-links.html:75
-#: aasrp/templates/aasrp/partials/view-requests/overview.html:101
 msgid "SRP cost"
 msgstr "Вартість SRP"
 
@@ -1153,6 +1152,12 @@ msgstr ""
 msgid "Internal debrief"
 msgstr ""
 
+#: aasrp/templates/aasrp/partials/view-requests/overview.html:101
+#, fuzzy
+#| msgid "SRP cost"
+msgid "SRP cost (paid)"
+msgstr "Вартість SRP"
+
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:106
 msgid "Pending cost"
 msgstr "Очікуться сума"
@@ -1239,8 +1244,8 @@ msgid "SRP request has been approved"
 msgstr "SRP запит одобрено"
 
 #: aasrp/views/ajax.py:288 aasrp/views/ajax.py:398 aasrp/views/ajax.py:499
-#: aasrp/views/ajax.py:616 aasrp/views/ajax.py:792 aasrp/views/ajax.py:852
-#: aasrp/views/ajax.py:906
+#: aasrp/views/ajax.py:616 aasrp/views/ajax.py:792 aasrp/views/ajax.py:833
+#: aasrp/views/ajax.py:893 aasrp/views/ajax.py:947
 msgid "Invalid request method"
 msgstr "Не коректний виклик методу"
 
@@ -1299,23 +1304,23 @@ msgstr "Вікно інформації для {character} відкрито в �
 msgid "Total cost updated successfully"
 msgstr "Загальна сума оновлена"
 
-#: aasrp/views/ajax.py:787
+#: aasrp/views/ajax.py:787 aasrp/views/ajax.py:828
 msgid "SRP link not found"
 msgstr "SRP-посилання не знайдено"
 
-#: aasrp/views/ajax.py:827
+#: aasrp/views/ajax.py:868
 #, fuzzy
 #| msgid "SRP status"
 msgid "Invalid SRP status"
 msgstr "Статус SRP"
 
-#: aasrp/views/ajax.py:895
+#: aasrp/views/ajax.py:936
 #, fuzzy
 #| msgid "SRP request status"
 msgid "SRP request not found"
 msgstr "Статус запиту на SRP"
 
-#: aasrp/views/ajax.py:900
+#: aasrp/views/ajax.py:941
 #, fuzzy
 #| msgid "Total cost updated successfully"
 msgid "SRP link changed successfully"
