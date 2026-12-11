@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA SRP\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/\n"
-"POT-Creation-Date: 2026-12-09 22:12+0100\n"
+"POT-Creation-Date: 2026-12-10 13:47+0100\n"
 "PO-Revision-Date: 2026-07-07 08:54+0000\n"
 "Last-Translator: Author50CO <tkddlschry@gmail.com>\n"
 "Language-Team: Korean <https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/ko/>\n"
@@ -919,7 +919,6 @@ msgid "AAR"
 msgstr "AAR"
 
 #: aasrp/templates/aasrp/partials/dashboard/srp-links.html:75
-#: aasrp/templates/aasrp/partials/view-requests/overview.html:101
 msgid "SRP cost"
 msgstr "SRP 금액"
 
@@ -1164,6 +1163,12 @@ msgstr ""
 msgid "Internal debrief"
 msgstr ""
 
+#: aasrp/templates/aasrp/partials/view-requests/overview.html:101
+#, fuzzy
+#| msgid "SRP cost"
+msgid "SRP cost (paid)"
+msgstr "SRP 금액"
+
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:106
 #, fuzzy
 #| msgid "Pending"
@@ -1260,8 +1265,8 @@ msgid "SRP request has been approved"
 msgstr "SRP 요청이 수락되었습니다"
 
 #: aasrp/views/ajax.py:288 aasrp/views/ajax.py:398 aasrp/views/ajax.py:499
-#: aasrp/views/ajax.py:616 aasrp/views/ajax.py:792 aasrp/views/ajax.py:852
-#: aasrp/views/ajax.py:906
+#: aasrp/views/ajax.py:616 aasrp/views/ajax.py:792 aasrp/views/ajax.py:833
+#: aasrp/views/ajax.py:893 aasrp/views/ajax.py:947
 msgid "Invalid request method"
 msgstr ""
 
@@ -1326,25 +1331,25 @@ msgstr ""
 msgid "Total cost updated successfully"
 msgstr ""
 
-#: aasrp/views/ajax.py:787
+#: aasrp/views/ajax.py:787 aasrp/views/ajax.py:828
 #, fuzzy
 #| msgid "SRP link name"
 msgid "SRP link not found"
 msgstr "세션 이름"
 
-#: aasrp/views/ajax.py:827
+#: aasrp/views/ajax.py:868
 #, fuzzy
 #| msgid "SRP status"
 msgid "Invalid SRP status"
 msgstr "SRP 상태"
 
-#: aasrp/views/ajax.py:895
+#: aasrp/views/ajax.py:936
 #, fuzzy
 #| msgid "SRP request status"
 msgid "SRP request not found"
 msgstr "SRP 요청 상태"
 
-#: aasrp/views/ajax.py:900
+#: aasrp/views/ajax.py:941
 #, fuzzy
 #| msgid "AAR link changed"
 msgid "SRP link changed successfully"
