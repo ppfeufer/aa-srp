@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA SRP\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/\n"
-"POT-Creation-Date: 2026-12-09 22:12+0100\n"
+"POT-Creation-Date: 2026-12-10 13:47+0100\n"
 "PO-Revision-Date: 2026-11-01 14:23+0000\n"
 "Last-Translator: Automatic translation add-on <noreply-addon-autotranslate@weblate.ppfeufer.de>\n"
 "Language-Team: Japanese <https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/ja/>\n"
@@ -905,7 +905,6 @@ msgid "AAR"
 msgstr ""
 
 #: aasrp/templates/aasrp/partials/dashboard/srp-links.html:75
-#: aasrp/templates/aasrp/partials/view-requests/overview.html:101
 msgid "SRP cost"
 msgstr ""
 
@@ -1134,6 +1133,12 @@ msgstr ""
 msgid "Internal debrief"
 msgstr ""
 
+#: aasrp/templates/aasrp/partials/view-requests/overview.html:101
+#, fuzzy
+#| msgid "SRP code"
+msgid "SRP cost (paid)"
+msgstr "SRPコード"
+
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:106
 #, fuzzy
 #| msgid "Pending"
@@ -1228,8 +1233,8 @@ msgid "SRP request has been approved"
 msgstr ""
 
 #: aasrp/views/ajax.py:288 aasrp/views/ajax.py:398 aasrp/views/ajax.py:499
-#: aasrp/views/ajax.py:616 aasrp/views/ajax.py:792 aasrp/views/ajax.py:852
-#: aasrp/views/ajax.py:906
+#: aasrp/views/ajax.py:616 aasrp/views/ajax.py:792 aasrp/views/ajax.py:833
+#: aasrp/views/ajax.py:893 aasrp/views/ajax.py:947
 msgid "Invalid request method"
 msgstr ""
 
@@ -1292,25 +1297,25 @@ msgstr ""
 msgid "Total cost updated successfully"
 msgstr ""
 
-#: aasrp/views/ajax.py:787
+#: aasrp/views/ajax.py:787 aasrp/views/ajax.py:828
 #, fuzzy
 #| msgid "SRP link"
 msgid "SRP link not found"
 msgstr "SRPリンク"
 
-#: aasrp/views/ajax.py:827
+#: aasrp/views/ajax.py:868
 #, fuzzy
 #| msgid "SRP status"
 msgid "Invalid SRP status"
 msgstr "SRPステータス"
 
-#: aasrp/views/ajax.py:895
+#: aasrp/views/ajax.py:936
 #, fuzzy
 #| msgid "SRP link"
 msgid "SRP request not found"
 msgstr "SRPリンク"
 
-#: aasrp/views/ajax.py:900
+#: aasrp/views/ajax.py:941
 msgid "SRP link changed successfully"
 msgstr ""
 
