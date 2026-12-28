@@ -1,0 +1,177 @@
+"""
+Tests for aasrp.helper.character
+"""
+
+# Alliance Auth
+from allianceauth.groupmanagement.models import Group
+from allianceauth.tests.auth_utils import AuthUtils
+from allianceauth.utils.testing import NoSocketsTestCase
+
+# AA SRP
+from aasrp.helper.character import get_formatted_character_name
+from aasrp.helper.eve_images import get_character_portrait_from_evecharacter
+from aasrp.helper.icons import copy_to_clipboard_icon
+from aasrp.tests import random_id
+from aasrp.tests.fixtures.characters import add_character_to_user, create_eve_character
+
+
+class TestGetFormattedCharacterName(NoSocketsTestCase):
+    """
+    Tests for get_formatted_character_name
+    """
+
+    def setUp(self) -> None:
+        """
+        Set up groups and users
+        """
+
+        self.group = Group.objects.create(name="Enterprise Crew")
+
+        self.user_main_character = AuthUtils.create_member(username="William T. Riker")
+        AuthUtils.add_main_character_2(
+            user=self.user_main_character,
+            name="William T. Riker",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+        )
+
+        self.alt_character = create_eve_character(
+            character_id=random_id(), character_name="Thomas Riker"
+        )
+
+        add_character_to_user(
+            user=self.user_main_character, character=self.alt_character
+        )
+
+        self.character_without_profile = create_eve_character(
+            character_id=random_id(), character_name="Christopher Pike"
+        )
+
+    def test_should_return_formatted_character_name(self):
+        """
+        Test should return a formatted character name
+
+        :return:
+        :rtype:
+        """
+
+        html = get_formatted_character_name(character=self.alt_character)
+        expected_html = (
+            "<small class='text-muted'>"
+            f"{self.alt_character.alliance_ticker} "
+            f"[{self.alt_character.corporation_ticker}] "
+            f"</small><br>{self.alt_character.character_name}"
+        )
+
+        self.assertEqual(first=html, second=expected_html)
+
+    def test_should_return_formatted_character_name_with_copy_icon(self):
+        """
+        Test should return a formatted character name with copy icon
+
+        :return:
+        :rtype:
+        """
+
+        self.maxDiff = None
+
+        html = get_formatted_character_name(
+            character=self.alt_character, with_copy_icon=True
+        )
+
+        icon = copy_to_clipboard_icon(
+            data=self.alt_character.character_name,
+            title="Copy character name to clipboard",
+        )
+
+        copy_icon = f"<sup>{icon}</sup>"
+
+        expected_html = (
+            "<small class='text-muted'>"
+            f"{self.alt_character.alliance_ticker} "
+            f"[{self.alt_character.corporation_ticker}] "
+            f"</small><br>{self.alt_character.character_name}{copy_icon}"
+        )
+
+        self.assertEqual(first=html, second=expected_html)
+
+    def test_should_return_formatted_character_name_with_portrait(self):
+        """
+        Test should return a formatted character name with a portrait
+
+        :return:
+        :rtype:
+        """
+
+        html = get_formatted_character_name(
+            character=self.alt_character, with_portrait=True, inline=False
+        )
+
+        formatted_character_name = get_formatted_character_name(
+            character=self.alt_character
+        )
+
+        character_portrait_html = get_character_portrait_from_evecharacter(
+            character=self.alt_character, size=32, as_html=True
+        )
+
+        expected_html = (
+            f"{character_portrait_html}<br>"
+            "<span class='aasrp-character-portrait-character-name d-inline-block align-middle'>"
+            f"{formatted_character_name}"
+            "</span>"
+        )
+
+        self.assertEqual(first=html, second=expected_html)
+
+    def test_should_return_formatted_character_name_with_portrait_inline(self):
+        """
+        Test should return a formatted character name with a portrait (inline)
+
+        :return:
+        :rtype:
+        """
+
+        html = get_formatted_character_name(
+            character=self.alt_character, with_portrait=True
+        )
+
+        formatted_character_name = get_formatted_character_name(
+            character=self.alt_character
+        )
+
+        character_portrait_html = get_character_portrait_from_evecharacter(
+            character=self.alt_character, size=32, as_html=True
+        )
+
+        expected_html = (
+            f"{character_portrait_html}"
+            "<span class='aasrp-character-portrait-character-name d-inline-block align-middle'>"
+            f"{formatted_character_name}"
+            "</span>"
+        )
+
+        self.assertEqual(first=html, second=expected_html)
+
+    def test_should_return_unknown_character_name(self):
+        """
+        Test should return "Unknown Character" for a broken EveCharacter object,
+        e.g., when the EveCharacter object is None
+
+        :return:
+        :rtype:
+        """
+
+        html = get_formatted_character_name(character=None)
+
+        expected_html = (
+            "<span class='aasrp-character-portrait-character-name d-inline-block align-middle'>"
+            "Unknown character"
+            "</span>"
+        )
+
+        self.assertEqual(first=html, second=expected_html)
