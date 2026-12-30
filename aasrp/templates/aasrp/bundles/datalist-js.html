@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aasrp static %}
 
-{% sri_static "aasrp/javascript/datalist.min.js" type="module" %}
+{% with datalist_js='aasrp/javascript/datalist.min.js' %}
+    <script src="{% static datalist_js %}" type="module"{% aasrp_sri datalist_js %}></script>
+{% endwith %}

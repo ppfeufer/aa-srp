@@ -20,7 +20,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA SRP
 from aasrp.models import SrpLink
-from aasrp.tests import random_id
+from aasrp.tests.fixtures.randomise import random_id
 
 fake = Faker()
 

@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aasrp static %}
 
-{% sri_static "aasrp/javascript/my-srp-requests.min.js" %}
+{% with my_srp_requests_js='aasrp/javascript/my-srp-requests.min.js' %}
+    <script src="{% static my_srp_requests_js %}"{% aasrp_sri my_srp_requests_js %}></script>
+{% endwith %}

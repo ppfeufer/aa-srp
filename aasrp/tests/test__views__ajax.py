@@ -21,7 +21,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA SRP
 from aasrp.models import RequestComment, SrpLink, SrpRequest
-from aasrp.tests import random_id
+from aasrp.tests.fixtures.randomise import random_id
 from aasrp.views.ajax import (
     get_srp_links,
     srp_link_get_cost,

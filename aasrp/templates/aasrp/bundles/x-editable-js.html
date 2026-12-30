@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aasrp static %}
 
-{% sri_static "aasrp/libs/x-editable/1.5.4/bootstrap5-editable/js/bootstrap-editable.min.js" %}
+{% with x_editable_js='aasrp/libs/x-editable/1.5.4/bootstrap5-editable/js/bootstrap-editable.min.js' %}
+    <script src="{% static x_editable_js %}"{% aasrp_sri x_editable_js %}></script>
+{% endwith %}

@@ -16,7 +16,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 # AA SRP
 from aasrp import __title__
 from aasrp.auth_hooks import AaSrpMenuItem, register_menu
-from aasrp.tests import random_id
+from aasrp.tests.fixtures.randomise import random_id
 
 
 class TestMenuItemHtml(NoSocketsTestCase):

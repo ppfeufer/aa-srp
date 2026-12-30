@@ -11,8 +11,8 @@ from allianceauth.utils.testing import NoSocketsTestCase
 from aasrp.helper.character import get_formatted_character_name
 from aasrp.helper.eve_images import get_character_portrait_from_evecharacter
 from aasrp.helper.icons import copy_to_clipboard_icon
-from aasrp.tests import random_id
 from aasrp.tests.fixtures.characters import add_character_to_user, create_eve_character
+from aasrp.tests.fixtures.randomise import random_id
 
 
 class TestGetFormattedCharacterName(NoSocketsTestCase):
