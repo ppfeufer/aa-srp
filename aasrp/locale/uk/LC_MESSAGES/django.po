@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA SRP\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/\n"
-"POT-Creation-Date: 2026-12-09 22:12+0100\n"
-"PO-Revision-Date: 2026-11-12 22:41+0000\n"
+"POT-Creation-Date: 2026-12-10 13:47+0100\n"
+"PO-Revision-Date: 2026-12-26 10:48+0000\n"
 "Last-Translator: s0k0l -_- <salarysalo@gmail.com>\n"
 "Language-Team: Ukrainian <https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-srp/uk/>\n"
 "Language: uk\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : (n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: aasrp/__init__.py:11 aasrp/templates/aasrp/base.html:6
 #: aasrp/templates/aasrp/base.html:10 aasrp/templates/aasrp/link-add.html:6
@@ -77,10 +77,8 @@ msgid "Payout amount"
 msgstr "Сума виплати"
 
 #: aasrp/admin.py:204
-#, fuzzy
-#| msgid "Request SRP"
 msgid "Bonus SRP"
-msgstr "Запит на SRP"
+msgstr "Бонус SRP"
 
 #: aasrp/admin.py:257 aasrp/helper/srp_data.py:81 aasrp/models.py:370
 #: aasrp/templates/aasrp/dashboard.html:26
@@ -175,11 +173,11 @@ msgstr "Доктрина"
 
 #: aasrp/form.py:130 aasrp/form.py:179
 msgid "Public AAR/BR link (optional)"
-msgstr ""
+msgstr "Публічний лінк на батлрепорт\\ААR (опційно)"
 
 #: aasrp/form.py:131 aasrp/form.py:180
 msgid "Internal debrief link (optional)"
-msgstr ""
+msgstr "Внутрішнє постпольотне посилання (опційно)"
 
 #: aasrp/form.py:141 aasrp/models.py:82 aasrp/models.py:129
 #: aasrp/templates/aasrp/partials/dashboard/srp-links.html:71
@@ -188,22 +186,17 @@ msgid "Fleet type"
 msgstr "Тип флоту"
 
 #: aasrp/form.py:149 aasrp/form.py:183 aasrp/models.py:136
-#, fuzzy
-#| msgid "AAR link"
 msgid "AAR/BR link"
-msgstr "AAR-посилання"
+msgstr "AAR\\батлепортне посилання"
 
 #: aasrp/form.py:150 aasrp/form.py:184
-#, fuzzy
-#| msgid "Create link"
 msgid "Debrief link"
-msgstr "Створити посилання"
+msgstr "Дебріф посилання"
 
 #: aasrp/form.py:215
-#, fuzzy, python-brace-format
-#| msgid "Find your killmail on {zkillboard_base_url}, {evetools_base_url} or {eve_kill_base_url} and paste the link here."
+#, python-brace-format
 msgid "Find your killmail on {zkillboard_base_url}, {evetools_base_url} or {eve_kill_base_url} and paste the link here, or paste the external link from your in-game kill report."
-msgstr "Знайдіть ваш killmail на {zkillboard_base_url}, {evetools_base_url} або {eve_kill_base_url} і вставте посилання тут."
+msgstr "Знайдіть ваш killmail на {zkillboard_base_url}, {evetools_base_url} або {eve_kill_base_url} і вставте посилання на кілборду тут."
 
 #: aasrp/form.py:224
 msgid "Please tell us about the circumstances of your untimely demise. Who was the FC, what doctrine was called, have changes to the fit been requested and so on. Be as detailed as you can."
@@ -223,10 +216,9 @@ msgid "Additional information"
 msgstr "Додаткова інформація"
 
 #: aasrp/form.py:307
-#, fuzzy, python-brace-format
-#| msgid "Invalid link. Please use {zkillboard_base_url}, {evetools_base_url} or {eve_kill_base_url}"
+#, python-brace-format
 msgid "Invalid link. Please use {zkillboard_base_url}, {evetools_base_url} or {eve_kill_base_url}, or the external link from your in-game kill report."
-msgstr "Не коректне посилання. Будь ласка, використовуйте {zkillboard_base_url}, {evetools_base_url} або {eve_kill_base_url}"
+msgstr "Не коректне посилання. Будь ласка, використовуйте {zkillboard_base_url}, {evetools_base_url} або зовнішнє посилання на кілрепорт {eve_kill_base_url}"
 
 #: aasrp/form.py:324 aasrp/managers.py:64
 msgid "Invalid link. Please post a link to a killmail."
@@ -293,7 +285,7 @@ msgstr "Переглянути SRP запити"
 
 #: aasrp/helper/icons.py:128
 msgid "Update AAR/BR and/or debrief link"
-msgstr ""
+msgstr "Оновити батлрепорт\\AAR та\\або дебріф-лінк"
 
 #: aasrp/helper/icons.py:141
 #: aasrp/templates/aasrp/modals/dashboard/disable-srp-link.html:4
@@ -362,10 +354,8 @@ msgstr "Показ інфи у грі та кількість ISK"
 #: aasrp/helper/icons.py:479
 #: aasrp/templates/aasrp/modals/view-requests/change-srp-link.html:9
 #: aasrp/templates/aasrp/modals/view-requests/change-srp-link.html:38
-#, fuzzy
-#| msgid "Create SRP link"
 msgid "Change SRP link"
-msgstr "Створити SRP-посилання"
+msgstr "Змінити SRP-посилання"
 
 #: aasrp/helper/srp_data.py:28
 msgid "Copy request code to clipboard"
@@ -377,15 +367,15 @@ msgstr "Скопіювати суму виплати в буфер обміну"
 
 #: aasrp/managers.py:100
 msgid "No killmail information found in zKillboard's API response. Try again in an hour or two, or check the killmail link."
-msgstr ""
+msgstr "НЕ знайдено інформації по кілмейлу у відповіді АПІ. Спробуйте через кылька годин або чекніть коректність посилання."
 
 #: aasrp/managers.py:110
 msgid "No killmail hash found in zKillboard's API response. Try again in an hour or two, or check the killmail link."
-msgstr ""
+msgstr "Геш посилання кілмейла не знайдено у відповіді АПІ кілборди. Спробуйте через кількагодин або чекніть коректність посилання на кілмейл."
 
 #: aasrp/managers.py:121
 msgid "Invalid Kill ID or Hash."
-msgstr ""
+msgstr "НЕ коректний ідентифікатор кіла або геш."
 
 #: aasrp/managers.py:152 aasrp/managers.py:219
 msgid "zKillboard is not responding at the moment. Please try again in an hour."
@@ -393,7 +383,7 @@ msgstr "zKillboard не відповідає зараз. Будь ласка с�
 
 #: aasrp/managers.py:165 aasrp/managers.py:237
 msgid "zKillboard API returned an unparseable response"
-msgstr ""
+msgstr "zKillboard API повернуло нерозпаршувану відповідь"
 
 #: aasrp/models.py:65
 msgid "Descriptive name of your fleet type"
@@ -441,15 +431,15 @@ msgstr "Тип флоту для посилання на SRP, якщо він в
 
 #: aasrp/models.py:138
 msgid "Link to the public After Action Report or Battle Report. (Anyone with access to the app can see this link)"
-msgstr ""
+msgstr "Послиання на публічний After Action Report або Батлрепорт. (будь-хто з доступом до додатку може його переглянути)"
 
 #: aasrp/models.py:145
 msgid "Fleet debrief link"
-msgstr ""
+msgstr "Дебріф-посилання флоту"
 
 #: aasrp/models.py:147
 msgid "Link to the internal fleet debrief, if applicable. (Only the SRP team can see this link)"
-msgstr ""
+msgstr "Посилання на дебріф флотуб якщо є. (Тільки СРП-команда може його побачити)"
 
 #: aasrp/models.py:157
 msgid "Who created the SRP link?"
@@ -475,19 +465,19 @@ msgstr "SRP-посилання"
 
 #: aasrp/models.py:329
 msgid "Group"
-msgstr ""
+msgstr "Група"
 
 #: aasrp/models.py:332
 msgid "Bonus percentage"
-msgstr ""
+msgstr "Відсоток бунусу"
 
 #: aasrp/models.py:341
 msgid "Bonus group"
-msgstr ""
+msgstr "Група бонусів"
 
 #: aasrp/models.py:342
 msgid "Bonus groups"
-msgstr ""
+msgstr "Групи бонусів"
 
 #: aasrp/models.py:365
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:17
@@ -532,11 +522,11 @@ msgstr "Час запиту"
 
 #: aasrp/models.py:438
 msgid "Bonus SRP percentage"
-msgstr ""
+msgstr "Відсотки виплат SRP"
 
 #: aasrp/models.py:440
 msgid "The bonus SRP percentage applied to this request, if any. This is determined by the requestor's main character's group membership."
-msgstr ""
+msgstr "Відсотки по виплатах СРП, застосовані до даної виплати. Визнааються Вашим запитом від мейн-персонажа та його групами."
 
 #: aasrp/models.py:453
 msgid "Request"
@@ -732,10 +722,8 @@ msgstr "Створити SRP-посилання"
 
 #: aasrp/templates/aasrp/link-edit.html:6
 #: aasrp/templates/aasrp/partials/link-edit/form.html:6
-#, fuzzy
-#| msgid "Create link"
 msgid "Update SRP link"
-msgstr "Створити посилання"
+msgstr "Оновити посилання SRP"
 
 #: aasrp/templates/aasrp/modals/dashboard/delete-srp-link.html:4
 #: aasrp/templates/aasrp/modals/dashboard/delete-srp-link.html:9
@@ -817,13 +805,11 @@ msgstr "<b>Примітка:</b><br>Ця дія незворотня.<br>Усі 
 
 #: aasrp/templates/aasrp/modals/view-requests/change-srp-link.html:17
 msgid "Move this SRP request to a different SRP link."
-msgstr ""
+msgstr "Перенести цей запит SRP до іншого посилання."
 
 #: aasrp/templates/aasrp/modals/view-requests/change-srp-link.html:24
-#, fuzzy
-#| msgid "SRP link"
 msgid "New SRP link"
-msgstr "SRP-посилання"
+msgstr "Нове SRP-посилання"
 
 #: aasrp/templates/aasrp/modals/view-requests/delete-request.html:17
 msgid "Are you sure you want to delete this SRP request?"
@@ -932,7 +918,6 @@ msgid "AAR"
 msgstr "AAR (звіт)"
 
 #: aasrp/templates/aasrp/partials/dashboard/srp-links.html:75
-#: aasrp/templates/aasrp/partials/view-requests/overview.html:101
 msgid "SRP cost"
 msgstr "Вартість SRP"
 
@@ -976,10 +961,8 @@ msgid "Create link"
 msgstr "Створити посилання"
 
 #: aasrp/templates/aasrp/partials/link-edit/form.html:18
-#, fuzzy
-#| msgid "Create link"
 msgid "Update links"
-msgstr "Створити посилання"
+msgstr "Оновити посилання"
 
 #: aasrp/templates/aasrp/partials/navigation/actions-navigation.html:6
 msgid "View active"
@@ -1132,26 +1115,28 @@ msgid "Copy SRP code to clipboard"
 msgstr "Скопіювати код SRP в буфер обміну"
 
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:62
-#, fuzzy
-#| msgid "Link"
 msgid "Links"
-msgstr "Лінк"
+msgstr "Лінки"
 
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:71
 msgid "Public AAR/BR link (Opens in new tab)"
-msgstr ""
+msgstr "Публічне SRP-посиланнячко (відкриє нову вкладку)"
 
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:73
 msgid "Public AAR/BR"
-msgstr ""
+msgstr "Публічний AAR/батлрепорт"
 
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:88
 msgid "Internal debrief link (Opens in new tab)"
-msgstr ""
+msgstr "Внутрішній дебріф-лінк (відкриється в новій вкладці)"
 
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:90
 msgid "Internal debrief"
-msgstr ""
+msgstr "Внутрішній дебріф-лінк"
+
+#: aasrp/templates/aasrp/partials/view-requests/overview.html:101
+msgid "SRP cost (paid)"
+msgstr "Виплачено по SRP"
 
 #: aasrp/templates/aasrp/partials/view-requests/overview.html:106
 msgid "Pending cost"
@@ -1177,11 +1162,11 @@ msgstr "Натисніть на значення для редагування, 
 
 #: aasrp/templates/aasrp/partials/view-requests/requests.html:98
 msgid "Bonus"
-msgstr ""
+msgstr "Бонус"
 
 #: aasrp/templates/aasrp/partials/view-requests/requests.html:103
 msgid "Eligible bonus SRP percentage. (Not automatically added to the payout amount)"
-msgstr ""
+msgstr "Можливий бонус по SRP. (не автоматично додається до виплати)"
 
 #: aasrp/templates/aasrp/partials/view-requests/requests.html:113
 msgid "Only an excerpt of the first sentence is shown here. To view the full additional information, click on the info icon. This search field searches all comments submitted in response to this SRP request."
@@ -1239,8 +1224,8 @@ msgid "SRP request has been approved"
 msgstr "SRP запит одобрено"
 
 #: aasrp/views/ajax.py:288 aasrp/views/ajax.py:398 aasrp/views/ajax.py:499
-#: aasrp/views/ajax.py:616 aasrp/views/ajax.py:792 aasrp/views/ajax.py:852
-#: aasrp/views/ajax.py:906
+#: aasrp/views/ajax.py:616 aasrp/views/ajax.py:792 aasrp/views/ajax.py:833
+#: aasrp/views/ajax.py:893 aasrp/views/ajax.py:947
 msgid "Invalid request method"
 msgstr "Не коректний виклик методу"
 
@@ -1299,27 +1284,21 @@ msgstr "Вікно інформації для {character} відкрито в �
 msgid "Total cost updated successfully"
 msgstr "Загальна сума оновлена"
 
-#: aasrp/views/ajax.py:787
+#: aasrp/views/ajax.py:787 aasrp/views/ajax.py:828
 msgid "SRP link not found"
 msgstr "SRP-посилання не знайдено"
 
-#: aasrp/views/ajax.py:827
-#, fuzzy
-#| msgid "SRP status"
+#: aasrp/views/ajax.py:868
 msgid "Invalid SRP status"
-msgstr "Статус SRP"
+msgstr "Не коректний статус SRP"
 
-#: aasrp/views/ajax.py:895
-#, fuzzy
-#| msgid "SRP request status"
+#: aasrp/views/ajax.py:936
 msgid "SRP request not found"
-msgstr "Статус запиту на SRP"
+msgstr "НЕ знайдено запиту на SRP"
 
-#: aasrp/views/ajax.py:900
-#, fuzzy
-#| msgid "Total cost updated successfully"
+#: aasrp/views/ajax.py:941
 msgid "SRP link changed successfully"
-msgstr "Загальна сума оновлена"
+msgstr "Лінк оновлено"
 
 #: aasrp/views/general.py:83
 msgid "You do not have the needed permissions to view all SRP links"
@@ -1350,14 +1329,12 @@ msgid "Unable to locate SRP link using SRP code {srp_code}"
 msgstr "Не вдалося знайти посилання SRP за кодом SRP {srp_code}"
 
 #: aasrp/views/general.py:361
-#, fuzzy
-#| msgid "You do not have the needed permissions to view all SRP links"
 msgid "You do not have permission to edit this SRP link."
-msgstr "У вас немає необхідних дозволів для перегляду всіх посилань SRP"
+msgstr "У вас немає необхідних дозволів для зміни посилань SRP"
 
 #: aasrp/views/general.py:375
 msgid "AAR/BR and/or debrief link updated"
-msgstr ""
+msgstr "AAR/BR та/або debrief лінки оновлено"
 
 #: aasrp/views/general.py:503
 #, python-brace-format
@@ -1381,7 +1358,7 @@ msgstr "Виникла помилка, ваш killmail ({submitted_killmail_link
 #: aasrp/views/general.py:597
 #, python-brace-format
 msgid "Your killmail link ({submitted_killmail_link}) is invalid or the zKillboard API is not answering at the moment. Please make sure you are using either {zkillboard_base_url}, {evekb_base_url}, {evekill_base_url} or the external link link from your in-game kill report."
-msgstr ""
+msgstr "Ваш ({submitted_killmail_link}) не корекетний або zKillboard API не відповідає. Впевніться, що влупили {zkillboard_base_url}, {evekb_base_url}, {evekill_base_url} або зовнішнє посилання з Вашого інгейм-звіту."
 
 #: aasrp/views/general.py:675
 #, python-brace-format
