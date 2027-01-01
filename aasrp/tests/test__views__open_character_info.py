@@ -36,11 +36,11 @@ from aasrp.helper.user import (
     get_user_settings,
 )
 from aasrp.models import Setting, SrpLink, SrpRequest
-from aasrp.tests import random_id
 from aasrp.tests.fixtures.characters import (
     add_character_to_user,
     create_eve_character,
 )
+from aasrp.tests.fixtures.randomise import random_id
 from aasrp.views import general
 
 ESI_PATH = "aasrp.views.ajax.esi"

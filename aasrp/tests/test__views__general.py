@@ -31,7 +31,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA SRP
 from aasrp.models import Setting, SrpLink, SrpRequest, UserSetting
-from aasrp.tests import random_id
+from aasrp.tests.fixtures.randomise import random_id
 from aasrp.views.general import _save_srp_request
 
 MODULE = "aasrp.views.general"
@@ -1552,7 +1552,7 @@ class TestRequestSrp(TestViewsBase):
         }
         form_data = {
             "killboard_link": "https://zkillboard.com/kill/128743453/",
-            "additional_info": "Test info",
+            "additional_info": "Test additional info",
         }
         response = self.client.post(self.url, data=form_data)
         self.assertRedirects(response, reverse("aasrp:srp_links"))

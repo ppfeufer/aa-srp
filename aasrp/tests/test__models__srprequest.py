@@ -19,8 +19,8 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA SRP
 from aasrp.models import BonusGroup, SrpLink, SrpRequest
-from aasrp.tests import random_id
 from aasrp.tests.fixtures.characters import create_eve_character
+from aasrp.tests.fixtures.randomise import random_id
 
 
 class TestSrpRequest(NoSocketsTestCase):

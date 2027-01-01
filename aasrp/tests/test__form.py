@@ -29,7 +29,7 @@ from aasrp.form import (
     sanitize_cleaned_data,
 )
 from aasrp.models import FleetType, SrpLink
-from aasrp.tests import random_id
+from aasrp.tests.fixtures.randomise import random_id
 
 
 class TestFormBase(NoSocketsTestCase):

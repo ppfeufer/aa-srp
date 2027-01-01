@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static "aasrp/css/aa-srp-form.min.css" %}
+{% with aa_srp_form_css='aasrp/css/aa-srp-form.min.css' %}
+    <link rel="stylesheet" href="{% static aa_srp_form_css %}"{% aa_sri aa_srp_form_css %}>
+{% endwith %}

@@ -54,6 +54,10 @@ Section Order:
   of a request
 - Bulk actions not being displayed after table redraw when filtering the table (#649)
 
+### Changed
+
+- Use AA template tag for Django SRI compatibility
+
 ## [5.14.2] - 2026-12-09
 
 ### Fixed

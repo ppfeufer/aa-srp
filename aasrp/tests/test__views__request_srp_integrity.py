@@ -28,7 +28,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA SRP
 from aasrp.models import Insurance, RequestComment, Setting, SrpLink, SrpRequest
-from aasrp.tests import random_id
+from aasrp.tests.fixtures.randomise import random_id
 
 migration_0004 = import_module("aasrp.migrations.0004_srprequest_killmail_id")
 

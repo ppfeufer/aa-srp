@@ -8,7 +8,7 @@ from aasrp.helper.eve_images import (
     get_character_portrait_from_evecharacter,
     get_type_render_url_from_type_id,
 )
-from aasrp.tests import random_id
+from aasrp.tests.fixtures.randomise import random_id
 
 
 class TestGetTypeRenderUrlFromTypeId(NoSocketsTestCase):
