@@ -1,5 +1,5 @@
-{% load aasrp static %}
+{% load aa_sri static %}
 
 {% with datalist_js='aasrp/javascript/datalist.min.js' %}
-    <script src="{% static datalist_js %}" type="module"{% aasrp_sri datalist_js %}></script>
+    <script src="{% static datalist_js %}" type="module"{% aa_sri datalist_js %}></script>
 {% endwith %}

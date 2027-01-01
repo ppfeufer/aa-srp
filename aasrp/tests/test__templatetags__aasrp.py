@@ -3,12 +3,11 @@ Tests for the template tags
 """
 
 # Standard Library
-from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 # Django
 from django.template import Context, Template
-from django.test import RequestFactory, override_settings
+from django.test import RequestFactory
 
 # Alliance Auth
 from allianceauth.framework.api.user import get_sentinel_user
@@ -17,72 +16,8 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA SRP
 from aasrp.models import SrpLink
-from aasrp.templatetags.aasrp import aasrp_sri, srp_request_action_icons
+from aasrp.templatetags.aasrp import srp_request_action_icons
 from aasrp.tests.fixtures.randomise import random_id
-
-
-class TestAasrpSri(NoSocketsTestCase):
-    """
-    Test the aasrp_sri template tag
-    """
-
-    @patch("aasrp.templatetags.aasrp.sri")
-    def test_uses_sri_attrs_when_available(self, mock_sri) -> None:
-        """
-        Test the django-sri >= 1 sri_attrs branch
-        """
-
-        mock_sri.sri_attrs.return_value = (
-            'integrity="sha384-test" crossorigin="anonymous"'
-        )
-
-        result = aasrp_sri(path="css/aasrp.min.css")
-
-        self.assertEqual(
-            first=result,
-            second='integrity="sha384-test" crossorigin="anonymous"',
-        )
-        mock_sri.sri_attrs.assert_called_once_with("css/aasrp.min.css")
-
-    @override_settings(USE_SRI=False)
-    @patch(
-        "aasrp.templatetags.aasrp.sri",
-        new=SimpleNamespace(),
-    )
-    def test_returns_empty_when_sri_disabled(self) -> None:
-        """
-        Test the legacy branch with SRI disabled
-        """
-
-        result = aasrp_sri(path="css/aasrp.min.css")
-
-        self.assertEqual(first=result, second="")
-
-    @override_settings(USE_SRI=True)
-    @patch("aasrp.templatetags.aasrp.flatatt")
-    def test_returns_integrity_attributes_when_sri_enabled(self, mock_flatatt) -> None:
-        """
-        Test the legacy branch with SRI enabled
-        """
-
-        mock_flatatt.return_value = 'integrity="sha384-test" crossorigin="anonymous"'
-        mock_sri_integrity_static = MagicMock(return_value="sha384-test")
-        legacy_sri = SimpleNamespace(sri_integrity_static=mock_sri_integrity_static)
-
-        with patch(
-            "aasrp.templatetags.aasrp.sri",
-            new=legacy_sri,
-        ):
-            result = aasrp_sri(path="css/aasrp.min.css")
-
-        self.assertEqual(
-            first=result,
-            second='integrity="sha384-test" crossorigin="anonymous"',
-        )
-        mock_sri_integrity_static.assert_called_once_with("css/aasrp.min.css")
-        mock_flatatt.assert_called_once_with(
-            {"integrity": "sha384-test", "crossorigin": "anonymous"}
-        )
 
 
 class TestMainCharacterName(NoSocketsTestCase):

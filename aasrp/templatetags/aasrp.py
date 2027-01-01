@@ -4,13 +4,8 @@ AA SRP - Template Tags
 This module provides custom Django template tags for the AA SRP application.
 """
 
-# Third Party
-from sri.templatetags import sri
-
 # Django
-from django.conf import settings
 from django.core.handlers.wsgi import WSGIRequest
-from django.forms.utils import flatatt
 from django.template.defaulttags import register
 from django.utils.safestring import mark_safe
 
@@ -187,25 +182,3 @@ def first_line_excerpt(text: str) -> str:
     """
 
     return get_first_line(text)
-
-
-@register.simple_tag
-def aasrp_sri(path: str) -> str:
-    """
-    Template tag :: get SRI attributes for a static file
-    example: <script src="{% static 'js/app.js' %}" {% aasrp_sri 'js/app.js' %}></script>
-
-    :param path:
-    :return:
-    """
-
-    if hasattr(sri, "sri_attrs"):
-        return sri.sri_attrs(path)
-
-    # AA 5 uses django-sri < 1, which provides the hash separately.
-    if not getattr(settings, "USE_SRI", not settings.DEBUG):
-        return ""
-
-    return flatatt(
-        {"integrity": sri.sri_integrity_static(path), "crossorigin": "anonymous"}
-    )

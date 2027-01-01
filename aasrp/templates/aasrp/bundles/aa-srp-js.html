@@ -1,5 +1,5 @@
-{% load aasrp static %}
+{% load aa_sri static %}
 
 {% with aa_srp_js='aasrp/javascript/aa-srp.min.js' %}
-    <script src="{% static aa_srp_js %}"{% aasrp_sri aa_srp_js %}></script>
+    <script src="{% static aa_srp_js %}"{% aa_sri aa_srp_js %}></script>
 {% endwith %}
